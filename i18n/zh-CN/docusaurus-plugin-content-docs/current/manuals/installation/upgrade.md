@@ -29,6 +29,14 @@ sidebar_position: 5
 
 Provider 包单独升级。升级后重新检查 Provider schema、技能元数据和认证模式。
 
+## 启用扩展型 Provider 与共享缓存的升级步骤 {#provider-extension-cache-and-host-api-1-1}
+
+当升级部署以启用带集群共享缓存和实时联网核查能力的扩展型 Provider（例如 [Ops Advisory](/provider-integration/ops-advisory/overview)）时，请按以下清单操作：
+
+1. **执行数据库迁移**：MySQL / 高可用集群部署在启动应用节点前，由部署初始化机执行一次 `alembic upgrade head`（通过迁移 `016` 创建 `extension_cache_entries` 共享缓存表）；单节点 SQLite 环境会在启动时自动建表。
+2. **确认联网模型绑定**：若启用了需要实时联网核查的扩展 Provider，请在**模型管理**中配置支持原生联网搜索的模型，并在**Provider 管理**中绑定（或设为默认模型）。
+3. **开放角色权限并验证**：在**角色管理**中为需要使用的非管理员角色授予对应操作权限，登录后在聊天框输入 `/` 确认技能可见且可正常调用。
+
 ## 升级到 v1.0.1
 
 最终的 `v1.0.1` 标签指向 `1838dec1f60edf5d5a9ca96f0262a6071730d57d`，已包含 Docker 发布修复。

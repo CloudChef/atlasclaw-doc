@@ -107,8 +107,13 @@ folders:
 Provider code should not require Core to know provider-specific defaults. Put
 those defaults in the provider manifest and schema.
 
-## Provider HTTP Runtime
+## Extension Providers and HTTP Runtime {#provider-http-runtime}
 
-Since v1.0.1, a provider can declare HTTP operations in a fixed-name `runtime-api.json` beside `provider.schema.json`. Each route identifies its method, path, handler, capability, and access policy. Route capabilities must also be declared in `runtime_capabilities` in the provider schema.
+Providers can expose direct HTTP APIs alongside Chat Skills by shipping a `runtime-api.json` manifest next to `provider.schema.json`. AtlasClaw Core automatically registers these endpoints under `/api/providers/{provider_type}/{instance}/{path}` and enforces authentication, role-based access control, request size limits, and safe error handling.
 
-Core validates and dispatches these routes with RBAC, bounded request bodies, and safe error mapping. Provider packages own authentication details, request fields, and business logic. HTTP operations are independent of Agent Skills and Tools. See the [Core runtime manifest contract](https://github.com/CloudChef/atlasclaw/blob/v1.0.1/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest) for the complete schema.
+When deploying extension providers, two operational capabilities are important to know:
+
+- **Extension-only providers (zero instance setup)**: Providers that do not connect to an external tenant system (such as [Ops Advisory](/provider-integration/ops-advisory/overview)) automatically expose a built-in `default` instance. Administrators do not need to create an instance form—simply verify the package is loaded, bind a compatible model if required, and grant role permissions in **Role Management**.
+- **Shared database cache and live web-search support**: Extension providers can store reusable results in the AtlasClaw database so all nodes in a high-availability cluster share cached answers without per-node configuration (requires running `alembic upgrade head` in MySQL deployments). Providers that perform live web verification also require a bound model with native web search enabled, and their HTTP APIs and Chat Skills share the same permissions and backend logic.
+
+For developers authoring provider packages, see the [Core Provider Extension Standard](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md) and [Core runtime manifest contract](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest).

@@ -32,6 +32,14 @@ Upgrade provider packages separately. Recheck provider schemas and skill
 metadata after provider updates, especially for provider auth modes and
 capability changes.
 
+## Upgrading for Extension Providers and Shared Cache {#provider-extension-cache-and-host-api-1-1}
+
+When upgrading a deployment to enable extension providers with cluster-shared caching and live web-search checks (such as [Ops Advisory](/provider-integration/ops-advisory/overview)):
+
+1. **Apply database migrations**: In MySQL / HA environments, run `alembic upgrade head` once from the deployment initializer before starting application nodes (creates the `extension_cache_entries` table via migration `016`). Single-node SQLite environments create the table automatically on startup.
+2. **Verify model binding**: For extensions that check live web sources, make sure a model with native web search enabled is configured in **Models** and bound to the provider (or set as the default).
+3. **Configure role access**: In **Role Management**, grant the provider's operations to non-admin roles that need Chat Skill or API access, then verify visibility in the Chat `/` menu.
+
 ## Upgrading to v1.0.1
 
 The final `v1.0.1` tag points to `1838dec1f60edf5d5a9ca96f0262a6071730d57d`, including the Docker publishing fix.
