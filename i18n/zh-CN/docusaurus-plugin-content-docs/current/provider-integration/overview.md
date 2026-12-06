@@ -12,7 +12,12 @@ Core 文档解释 AtlasClaw 如何加载 Provider 并执行共享运行时规则
 
 ## 当前 Provider {#included-providers}
 
-当前详细覆盖 SmartCMP Provider。其他 Provider 在契约和流程稳定后可加入本章节。
+当前详细覆盖以下 Provider：
+
+- [SmartCMP Provider](/provider-integration/smartcmp/overview) — 云服务申请、审批、资源运维、告警、费用优化与安全合规。
+- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — 零实例配置，通过对话或 API 核查操作系统与软件的支持周期（EOL）及 High/Critical 高危漏洞公告。
+
+其他 Provider 在契约和流程稳定后可加入本章节。
 
 ## 本章节应包含什么 {#what-belongs-here}
 

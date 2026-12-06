@@ -80,8 +80,13 @@ Provider Adapter 应保持该 metadata 精简，只保留下一步必需的精�
 | Provider 出现但没有 Skill | `skills/` 结构或 `SKILL.md` 缺失。 |
 | 配置表单缺字段 | `provider.schema.json` 缺失或无效。 |
 
-## Provider HTTP 运行时
+## 扩展型 Provider 与 HTTP 运行时 {#provider-http-runtime}
 
-自 v1.0.1 起，Provider 可以在 `provider.schema.json` 旁使用固定名称的 `runtime-api.json` 声明 HTTP 操作。每条路由定义方法、路径、处理函数、能力和访问策略。路由能力也必须在 Provider Schema 的 `runtime_capabilities` 中声明。
+Provider 除提供对话技能外，还可通过在 `provider.schema.json` 旁提供 `runtime-api.json` 对外暴露直接调用的 HTTP API。AtlasClaw Core 会统一将其挂载在 `/api/providers/{provider_type}/{instance}/{path}` 下，并负责登录鉴权、角色权限校验、请求体大小限制及错误隔离。
 
-Core 负责路由验证和分发，实施 RBAC、请求体大小限制以及安全的错误映射。认证细节、请求字段和业务逻辑由 Provider 包负责。HTTP 操作独立于 Agent 的 Skills 和 Tools。完整 Schema 请参阅 [Core 运行时清单契约](https://github.com/CloudChef/atlasclaw/blob/v1.0.1/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest)。
+在部署与运维扩展型 Provider 时，建议了解以下两项特性：
+
+- **免配置扩展型 Provider**：不依赖外部业务系统凭据的 Provider（例如 [Ops Advisory](/provider-integration/ops-advisory/overview)）会自动启用内置的 `default` 实例。管理员无需在界面新建实例配置，只需确认包已加载、按需绑定模型，并在**角色管理**中开放对应权限即可使用。
+- **集群共享缓存与联网能力**：扩展型 Provider 可将核查结果写入 AtlasClaw 共享数据库，高可用集群下所有节点自动复用缓存、无需逐节点配置（MySQL 环境升级时需执行 `alembic upgrade head`）。对于依赖实时联网核查的 Provider，需为其绑定支持原生联网搜索的模型；其 HTTP 接口与对话技能共用同一套权限控制与后端逻辑。
+
+如需编写新的 Provider 包，完整开发契约请参阅 [Core Provider 扩展标准](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md) 与 [Core 运行时清单契约](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest)。

@@ -14,7 +14,11 @@ runtime rules. Provider documentation explains what a concrete integration does.
 
 ## Included Providers {#included-providers}
 
-This documentation currently includes detailed guidance for SmartCMP Provider.
+This documentation currently includes detailed guidance for:
+
+- [SmartCMP Provider](/provider-integration/smartcmp/overview) — cloud service requests, approvals, resource operations, alarms, cost optimization, and security compliance.
+- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — check OS and software support lifecycles (EOL) and High/Critical security advisories through Chat or API, with zero instance configuration.
+
 Other providers can be added here when their package contracts and workflows are
 stable enough for end-user documentation.
 

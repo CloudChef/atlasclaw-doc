@@ -61,7 +61,8 @@ const sidebars = {
         'provider-integration/smartcmp/security-compliance',
         'provider-integration/smartcmp/troubleshooting'
       ]
-    }
+    },
+    'provider-integration/ops-advisory/overview'
   ],
   reference: [
     'reference/configuration',
