@@ -19,7 +19,7 @@ It works in two ways using the exact same backend and shared result cache:
 ## Who Should Use This Guide {#audience}
 
 - **Standard Users (Operations / Security / Architects)**: Review OS and middleware inventories in Chat and interpret lifecycle or CVE findings.
-- **Administrators & Operators**: Enable Ops Advisory in a deployment, bind a web-search-capable model, configure role permissions, and connect external asset tools via API.
+- **Administrators & Operators**: Enable Ops Advisory in a deployment, configure model binding (with optional native web search), grant role permissions, and connect external asset tools via API.
 
 ---
 
@@ -71,12 +71,12 @@ Follow these steps to enable it:
 2. For MySQL / high-availability (HA) deployments, ensure database migrations are up to date (`alembic upgrade head`) so the shared cache table is created before starting worker nodes. Single-node SQLite environments initialize the table automatically on startup.
 3. Restart AtlasClaw and confirm `/api/health` is healthy.
 
-### Step 2: Bind a Web-Search-Capable Model
+### Step 2: Bind a Model (Native Web Search Optional)
 
-Ops Advisory verifies live vendor lifecycle announcements and security advisories against real web sources—it will **refuse** to guess from stale model memory.
+Ops Advisory uses live vendor web search automatically when the bound model supports native web search. If the bound model does not support native web search (for example, an intranet or OpenAI-compatible chat model), Ops Advisory falls back cleanly to standard model completion without failing.
 
-1. In **Models**, configure at least one model whose provider supports native web search (for example, an OpenRouter model with web search enabled, DeepSeek web search, or a provider supported by native web search).
-2. In **Provider Management** (or global default model settings), ensure `ops-advisory` uses that web-search-capable model.
+1. In **Models**, configure a model for AtlasClaw. For the freshest vendor EOL announcements and newly published CVEs, a model with native web search (such as OpenRouter web search, DeepSeek web search, Anthropic, or Google) is recommended.
+2. In **Provider Management** (or global default model settings), ensure `ops-advisory` is bound to your chosen model.
 
 ### Step 3: Grant Role Permissions
 
@@ -140,8 +140,7 @@ All AtlasClaw nodes share one database-backed cache for Ops Advisory:
 | Symptom | Likely Cause | Action |
 | --- | --- | --- |
 | Chat `/` menu does not show `/default.version-review`, or HTTP API returns `403` | The user's role lacks permission on `ops-advisory`. | In **Role Management**, grant `version-review.run` under `ops-advisory/default` to the user's role. |
-| Error `web_search_unsupported` | The model bound to `ops-advisory` does not support native web search. | Bind a web-search-capable model in **Models / Provider Management** and retry. |
-| Error `web_search_not_completed` | The upstream model returned without completing a live search (e.g., upstream search quota or transient timeout). | Check upstream model/search plugin quota and network reachability, then retry. |
+| Results lack live advisory URLs or recent CVEs | The bound model does not support native web search (fell back to ungrounded completion). | For live vendor and CVE verification, bind a web-search-capable model in **Models / Provider Management**; otherwise the fallback answer is returned without error. |
 | Error `analysis_busy` | Another node or request is currently refreshing the same version key. | Wait a few seconds and retry, or send `"cache_only": true` to read already-cached items first. |
 | Items returned in `needs_analysis` with empty `results` | `"cache_only": true` was sent for versions not yet in the cluster cache. | Re-run with `"cache_only": false` to perform live lookup and populate the cache. |
 | MySQL error about missing `extension_cache_entries` table | Database migration was skipped during upgrade. | Run `alembic upgrade head` once from the deployment host and restart the service. |

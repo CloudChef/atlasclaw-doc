@@ -19,7 +19,7 @@ Ops Advisory 帮助运维团队、架构师和管理员快速确认任意操作�
 ## 适用读者 {#audience}
 
 - **普通用户（运维 / 安全 / 架构师）**：在对话中批量核查 OS 和中间件版本清单，读懂生命周期与漏洞结论。
-- **管理员与运维人员**：在部署环境中启用 Ops Advisory、绑定联网模型、配置角色权限，以及对接外部资产系统。
+- **管理员与运维人员**：在部署环境中启用 Ops Advisory、配置模型绑定（可选联网搜索）、配置角色权限，以及对接外部资产系统。
 
 ---
 
@@ -71,12 +71,12 @@ Ops Advisory 属于**免配置扩展型 Provider**。与 SmartCMP 不同，它**
 2. MySQL / 高可用集群部署在启动应用节点前，执行一次数据库迁移（`alembic upgrade head`），确保共享缓存表已就绪；单节点 SQLite 环境会在启动时自动建表，无需手动迁移。
 3. 重启 AtlasClaw 服务，确认 `/api/health` 返回健康。
 
-### 第 2 步：绑定支持联网搜索的模型
+### 第 2 步：绑定模型（原生联网搜索为可选）
 
-Ops Advisory 必须通过实时联网核查厂商官方公告与 CVE 记录，**不会**凭模型过时记忆猜测结论。
+当绑定模型支持原生联网搜索时，Ops Advisory 会自动通过实时联网核验厂商官方公告与 CVE 记录；若绑定模型不支持原生联网搜索（例如内网部署模型或普通 OpenAI 兼容模型），会自动回退到普通模型推理并返回结果，不会报 `web_search_unsupported` 错误。
 
-1. 在**模型管理**中配置至少一个支持原生联网搜索的模型（例如启用联网插件的 OpenRouter 模型、DeepSeek 联网搜索或其他支持原生 Web Search 的模型）。
-2. 在**Provider 管理**（或全局默认模型设置）中，确认 `ops-advisory` 使用该联网模型。
+1. 在**模型管理**中配置可用模型。如需核验最新发布的厂商停服公告与最新 CVE，建议绑定支持原生联网搜索的模型（例如启用联网插件的 OpenRouter 模型、DeepSeek 联网搜索、Anthropic 或 Google 模型）。
+2. 在**Provider 管理**（或全局默认模型设置）中，确认 `ops-advisory` 已绑定到目标模型。
 
 ### 第 3 步：配置角色权限
 
@@ -140,8 +140,7 @@ Content-Type: application/json
 | 现象 | 可能原因 | 处理方式 |
 | --- | --- | --- |
 | 对话 `/` 菜单看不到 `/default.version-review`，或 API 返回 `403` | 当前用户所属角色未授予 `ops-advisory` 权限 | 在**角色管理**中为该角色开启 `ops-advisory/default` 的 `version-review.run` 权限 |
-| 返回 `web_search_unsupported` | 当前绑定的模型不支持原生联网搜索 | 在**模型管理 / Provider 管理**中为 `ops-advisory` 改绑支持原生联网搜索的模型后重试 |
-| 返回 `web_search_not_completed` | 上游模型未能完成有效联网搜索（如搜索插件配额不足或网络超时） | 检查上游模型服务商的联网插件配置、配额及出口网络，随后重试 |
+| 返回结果未包含最新漏洞或官方来源链接 | 当前绑定模型不支持原生联网搜索（已自动降级为无联网推理） | 若需要实时核验最新厂商公告与 CVE，可在**模型管理 / Provider 管理**中为 `ops-advisory` 绑定支持原生联网搜索的模型；不绑定也可正常返回结果 |
 | 返回 `analysis_busy` | 其他节点或请求正在刷新同一个版本缓存 | 等待数秒后重试；或先传 `"cache_only": true` 读取已命中结果 |
 | `results` 为空且条目落在 `needs_analysis` | 请求传了 `"cache_only": true` 且该版本尚未入库缓存 | 将 `"cache_only"` 改为 `false` 发起一次实时核查以填充缓存 |
 | MySQL 报错缺少 `extension_cache_entries` 表 | 升级时未执行数据库迁移 | 在部署机执行一次 `alembic upgrade head` 后重启服务 |
