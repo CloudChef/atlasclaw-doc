@@ -13,10 +13,10 @@ AtlasClaw 是企业 Agent 框架，用于把运维系统、业务流程和内部
 
 ## 从这里开始 {#start-here}
 
-- 安装部署请看 Installation Guide。
-- 用户、角色、模型、Provider、渠道和 Agent 配置请看 Administrator Guide。
-- 对话、账号、Provider Token 和个人 IM 渠道请看 User Guide。
-- SmartCMP 等具体集成请看 Provider Integration。
+- 安装部署请看 Installation Guide（支持零 Token 启动，启动后可在 Web UI 直接配置模型并测试连接）。
+- 用户、角色、模型配置与真实用量统计、Provider 实例、Provider 管理模型路由、渠道治理和 Agent 定制请看 Administrator Guide。
+- 对话（含图片与文档附件）、账号设置、个人访问令牌（`/account/tokens`）、Provider Token 和个人 IM 配置请看 User Guide。
+- Provider 扩展平台能力及 SmartCMP、Ops Advisory、文档智鉴（`audit-report`）等具体集成请看 Provider Integration。
 
 ## 本站覆盖范围 {#what-this-site-covers}
 

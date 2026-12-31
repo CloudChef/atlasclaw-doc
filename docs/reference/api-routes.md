@@ -8,7 +8,8 @@ sidebar_position: 2
 
 ## Runtime APIs {#runtime-apis}
 
-- `/api/health`
+- `/api/health` (includes `model_ready` and `active_model_count`)
+- `/api/agent/model-status`
 - `/api/agent/capabilities`
 - `/api/agent/run`
 - `/api/agent/runs/{run_id}`
@@ -64,7 +65,15 @@ Provider route and Context lifecycle contract.
 - `/api/users/me/provider-settings`
 - `/api/roles`
 - `/api/model-configs`
+- `/api/model-configs/verify`
+- `/api/model-usage`
 - `/api/provider-configs`
+- `/api/provider-management/providers`
+- `/api/provider-management/providers/{provider_type}/{instance_name}`
+- `/api/provider-management/providers/{provider_type}/{instance_name}/activation`
+- `/api/provider-management/standalone-skills`
+- `/api/provider-management/standalone-skills/{skill_id}/model-policy`
+- `/api/provider-management/model-options`
 - `/api/agent-configs`
 - `/api/token-configs`
 - `/api/channels`
@@ -106,17 +115,27 @@ service's OpenAPI schema for request and response bodies. Management APIs are
 permission-gated, and runtime APIs may still filter skills or provider tools by
 role and provider instance access.
 
-## v1.0.1 API Additions
+## Access Tokens, Attachments, and Extension Runtime APIs {#v1-1-api-additions}
 
 | Route | Purpose |
 | --- | --- |
-| `POST /api/access-tokens` | Create an administrator-owned token; plaintext is returned once. |
+| `POST /api/access-tokens` | Create a personal access token for the current active interactive user; plaintext is returned once. |
 | `GET /api/access-tokens` | List owned token metadata. |
-| `DELETE /api/access-tokens/{token_id}` | Revoke an owned token. |
-| `POST /api/chat/attachments` | Upload validated chat images. |
-| `GET /api/chat/attachments/{attachment_id}/content` | Read an authorized image attachment. |
+| `DELETE /api/access-tokens/{token_id}` | Revoke an owned token immediately. |
+| `POST /api/chat/attachments` | Upload validated chat images (PNG/JPEG/WebP, ≤5 MiB) or documents (PDF/DOCX/TXT/MD/CSV/JSON, ≤20 MiB). |
+| `GET /api/chat/attachments/{attachment_id}/content` | Read an authorized attachment. |
 | `DELETE /api/chat/attachments/{attachment_id}` | Delete an eligible draft attachment. |
 | `GET /api/sessions/{session_key}/input-capabilities` | Inspect the session's effective input capabilities. |
-| `/api/providers/{provider_type}/{provider_instance}/{declared_path}` | Dispatch a provider-declared HTTP operation using its declared method and access policy. |
+| `GET /api/agent/model-status` | Check whether at least one active model is ready for chat. |
+| `POST /api/model-configs/verify` | Probe model endpoint connectivity with SSRF and stored-key guards. |
+| `GET /api/model-usage` | Query immutable model call records and per-key / per-`(Key, Model)` usage totals. |
+| `GET /api/ui/extensions` | Discover provider-contributed left-sidebar UI extensions authorized for the current user. |
+| `GET /api/ui/extensions/{provider_type}/{nav_id}/{path}` | Serve static assets for a declared provider UI extension. |
+| `/api/providers/{provider_type}/{provider_instance}/{declared_path}` | Dispatch a provider-declared HTTP operation (JSON or binary) using its declared method, RBAC, and `required_operation`. |
+| `/api/providers/{provider_type}/{provider_instance}/storage/{resource}` | Capability-protected HTTP CRUD adapter (`X-AtlasClaw-Storage-Capability`) for Core-managed provider storage. |
+| `POST /api/webhook/dispatch` | Dispatch a provider-qualified Markdown skill via webhook secret header (`X-AtlasClaw-SK`) or personal user access token (`Authorization: Bearer <token>`). |
 
-Access-token management requires an administrator session and rejects API-token authentication. Attachment routes enforce authenticated user/session ownership. Provider runtime routes enforce instance RBAC and the manifest access policy.
+Access-token management is available to all active interactive users and rejects
+API-token authentication. Attachment routes enforce authenticated user and
+session ownership. Provider runtime routes enforce instance RBAC, global
+enablement, and manifest access policies.

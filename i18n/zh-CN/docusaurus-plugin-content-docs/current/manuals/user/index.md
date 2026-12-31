@@ -12,11 +12,12 @@ sidebar_position: 1
 
 ## 主要流程 {#main-workflows}
 
-- 开始或继续对话。
+- 开始或继续对话（支持文本、图片与文档附件）。
 - 查看自己的会话历史。
 - 更新个人资料、头像和密码。
+- 自助创建与管理个人 API 访问令牌（`/account/tokens`）。
 - 配置个人 Provider Token。
-- 配置个人 IM 渠道连接。
+- 配置个人 IM 连接（`/channels`）。
 - 权限或 Provider 访问不足时联系管理员。
 
 ## 首次登录 Checklist {#first-login-checklist}
@@ -35,9 +36,10 @@ Standard User 是 AtlasClaw workspace 角色，不是上游系统角色。AtlasC
 
 | 设置 | 管理位置 | 所有者 |
 | --- | --- | --- |
-| 显示名、邮箱、头像 | Account Settings | 用户 |
-| 本地密码 | Account Settings | 本地登录用户 |
-| Provider Token | Provider Tokens | 用户 |
-| IM Channel 凭证 | `/channels` | 用户 |
-| 角色和 Provider 访问 | 管理页面 | 管理员 |
-| 模型和 Provider 实例 | 管理页面 | 管理员 |
+| 显示名、邮箱、头像 | 账号设置（`/account`） | 用户 |
+| 本地密码 | 账号设置（`/account`） | 本地登录用户 |
+| 个人 API 访问令牌 | [访问令牌](/manuals/user/access-tokens)（`/account/tokens`） | 用户 |
+| Provider Token | [Provider Token](/manuals/user/provider-tokens)（`/account/tokens`） | 用户 |
+| IM 渠道凭证 | IM Config（`/channels`） | 用户 |
+| 角色和 Provider 访问 | 管理页面（`/admin/users`、`/admin/roles`） | 管理员 |
+| 模型和 Provider 路由 | 管理页面（`/models`、`/admin/providers`） | 管理员 |

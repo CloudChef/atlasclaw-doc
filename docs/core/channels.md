@@ -24,13 +24,20 @@ handlers unless the backend exposes them through the channel registry.
 
 ## User Ownership {#user-ownership}
 
-Channel connections are stored per user. The channel API lists and manages
-connections for the authenticated user.
+Channel connections are stored per user, keyed by the database user's primary
+key (`db_user.id`) for consistent foreign-key integrity across both local and
+external accounts, while inbound execution resolves local runtime workspaces
+back to the user's workspace identity. Before sending a placeholder
+acknowledgement on an inbound message, Core verifies the channel owner's active
+account status and effective channel permissions; in HA startup, connections
+owned by deactivated users are filtered out.
 
 Each channel connection has a channel type, display name, enabled flag,
 configuration payload, runtime state, and timestamps. Long-connection handlers
-establish persistent connections. Webhook-style handlers validate endpoint
-configuration and process inbound or outbound messages according to their mode.
+establish persistent connections (and WeCom configuration validation reuses an
+already-healthy live WebSocket connection so validation never kicks an active
+session offline). Webhook-style handlers validate endpoint configuration and
+process inbound or outbound messages according to their mode.
 
 ## Connection Lifecycle {#connection-lifecycle}
 

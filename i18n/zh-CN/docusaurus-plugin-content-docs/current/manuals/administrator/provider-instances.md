@@ -12,6 +12,8 @@ Provider 实例把 AtlasClaw Core 连接到 `providers_root` 中的具体 Provid
 
 管理员配置 Provider 实例字段，如 base URL、共享 Provider Token、认证模式、启用状态和实例名。具体字段来自 Provider 的 `provider.schema.json`。
 
+Provider 实例记录通过 `atlasclaw.json` 中的 `service_providers` 或 `/api/provider-configs` 维护；已配置实例的全局启停与模型绑定在 **Provider 管理**（`/admin/providers`）中完成。
+
 ## 运行时访问 {#runtime-access}
 
 Provider 实例配置权限和运行时访问权限是两件事。角色可以被允许管理配置记录，也可以被单独授予某个 Provider 实例的运行时访问权。
@@ -47,6 +49,11 @@ IM 渠道不会携带用户在浏览器中的 Cookie，也不会携带目标 Pro
 7. 如果使用用户凭证模式，通知用户配置 Provider Token。
 8. 先测试只读 Skill，再开放写操作、审批或修复类流程。
 
-## Provider 专属设置 {#provider-specific-setup}
+## 全局启停、模型路由与 Provider 专属设置 {#provider-specific-setup}
+
+- 使用 [Provider 管理](/manuals/administrator/provider-management)（`/admin/providers`）可对已配置实例执行全局启停，并为 Provider、下属 Skill 与独立 Skill 绑定模型策略。
+- **免配置扩展包 vs. 显式 Opt-in 扩展包**：
+  - 仅声明 `catalog.extension_only: true` 的扩展包（如 [Ops Advisory](/provider-integration/ops-advisory/overview)）自动暴露内置 `default` 实例，无需填写外部系统实例表单。
+  - 声明了 `catalog.requires_config_entry: true` 的扩展包（如 [文档智鉴（文件审核）](/provider-integration/audit-report/overview)）默认不加载，必须在 `atlasclaw.json` 的 `service_providers` 下显式声明配置并重启服务后启用。
 
 Provider 专属设置记录在 Provider Integration 章节。具体认证模式、用户 Token 设置、Provider schema 和能力流程应以对应 Provider 章节为准。

@@ -37,16 +37,16 @@ authentication implementation.
 
 | Skill | Type | Main operations |
 | --- | --- | --- |
-| `datasource` | Read-only discovery | Service catalogs, business groups, templates, images, resource details. |
+| `datasource` | Read-only discovery | Service catalogs, business groups, direct application listing (`smartcmp_list_applications`, all visible or filtered by group ID/name), templates, images, resource details. |
 | `resource-pool` | Read-only directory | List and filter SmartCMP resource pools. |
-| `resource` | Directory, analysis coordination, and day-2 | List resources or cloud hosts, inspect details, analyze one resource's Security posture and associated CMP violations, coordinate comprehensive read-only analysis, and run supported resource actions. |
+| `resource` | Directory, analysis coordination, and day-2 | List resources or cloud hosts (with `snake_case` & `exts.storage` disk normalization), inspect details, project OS/software Context attributes, analyze Security posture and associated CMP violations, coordinate comprehensive read-only analysis, and run supported resource actions. |
 | `request` | Provisioning and status | Build and submit SmartCMP service/resource requests; check submitted request status by Request ID. |
-| `approval` | Workflow | List pending approval tasks, approve, reject. |
-| `alarm` | Monitoring | List and analyze alerts, or analyze resource health from its component monitoring model. |
+| `approval` | Workflow | List pending approval tasks, inspect detail (including `catalog_id`), approve, reject. |
+| `alarm` | Monitoring | List alerts, run enriched single-alert analysis (dependency metrics + correlated ES task logs), execute valid status operations (`mute`/`resolve`, `reopen` for muted alerts only—never resolved alerts), or analyze resource health from its component monitoring model. |
 | `cost-optimization` | FinOps | List and analyze recommendations, directly analyze a resource, execute native fixes for existing findings, and track execution. |
 | `security-compliance` | Security analysis and status handling | View CMP-wide Security posture, list Security violations, freshly analyze one violation, and explicitly mark its status FIXED without remediating the resource. |
-| `preapproval-agent` | Agent workflow | Apply policy-based pre-review to approval workflows. |
-| `request-decomposition-agent` | Agent workflow | Convert natural language needs into request drafts. |
+| `preapproval-agent` | Agent workflow | Fetch catalog policy via `request.catalog_id` (`# Pre Approval Instructions`), evaluate pending approvals, and run via robot-profile or personal user-access-token webhook (pinned to `webhook_request_id`). |
+| `request-decomposition-agent` | Agent workflow | Convert multi-resource natural-language needs into catalog-matched request drafts (with explicit catalog discovery tools), or submit under authorized robot-profile / user-access-token webhook dispatch. |
 | `form-designer` | Read-only editor assistance | Read a saved form definition and generate a complete normalized replacement schema. |
 | `script-designer` | Read-only editor assistance | Read a saved script and generate complete replacement content for its `content` field. |
 | `optimization-policy-designer` | Read-only editor assistance | Read a cost-optimization policy and generate replacement `ruleContent` and changed fields. |

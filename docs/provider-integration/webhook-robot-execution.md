@@ -112,9 +112,42 @@ For a robot webhook dispatch, AtlasClaw:
 Robot credentials are not added to the prompt. Token, password, and cookie-like
 values are redacted from webhook arguments, traces, and API responses.
 
+## User Access Token Webhook Dispatch {#user-access-token-webhook}
+
+When an upstream trigger should execute under a **real user's own permissions
+and personal provider bindings** (instead of a shared robot credential), call
+`POST /api/webhook/dispatch` with a personal AtlasClaw token created at
+[Access Tokens](/manuals/user/access-tokens) (`/account/tokens`):
+
+```http
+POST /api/webhook/dispatch
+Authorization: Bearer <user_access_token>
+Content-Type: application/json
+
+{
+  "skill": "example_provider:backend-agent",
+  "args": {
+    "provider_instance": "default",
+    "request_id": "REQ-10001"
+  }
+}
+```
+
+Rules for user access token webhook dispatch:
+
+- Core verifies that the token is an active `api_token`, checks that the token
+  owner has runtime access to `provider_instance`, and verifies that the
+  provider instance is globally enabled in Provider Management.
+- Execution runs strictly under the token owner's own permissions and personal
+  provider bindings—**passing `args.robot_profile` is rejected with `403`**.
+- Does not require configuring a separate `webhook.systems` shared-secret entry.
+
 ## Security Requirements {#security-requirements}
 
 - Keep webhook secrets and robot credentials in environment variables.
+  AtlasClaw fails closed if a configured webhook secret resolves to an
+  unexpanded `${...}` placeholder, an unset uppercase environment variable
+  name, or a known example secret.
 - Keep robot profile allowlists narrow; create separate profiles for separate
   authority levels.
 - Use a provider-native robot account whose upstream permissions match the

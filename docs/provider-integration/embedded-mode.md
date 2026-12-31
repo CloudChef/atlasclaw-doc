@@ -105,9 +105,29 @@ Field behavior:
 | `user_id_cookie_name` | Optional upstream user ID copied into the authenticated user metadata. |
 | `tenant_id_cookie_name` | Optional tenant identifier; AtlasClaw uses `default` when it is absent. |
 
-In `host_cookie` mode, AtlasClaw can still accept a valid AtlasClaw admin JWT
-first. This keeps backend management access available while normal embedded
-users enter through enterprise-system Cookies.
+## Session Isolation, Tenant Scoping, and Embedded Config Surface {#session-isolation-and-config-surface}
+
+- **Standalone vs. embedded session isolation**: Embedded requests
+  (`embedded=1` with `surface=menu`, `surface=floating`, or `surface=config`,
+  or API fetches carrying `X-AtlasClaw-Embed-Surface`) **ignore ambient
+  standalone local JWT cookies** and authenticate exclusively from the
+  enterprise-system `host_cookie`. Standalone browser access to AtlasClaw
+  management pages continues to accept local JWT login normally, and
+  same-origin child iframes (such as provider UI extensions) preserve
+  standalone auth when launched from standalone mode.
+- **Inline 403 on embedded auth failure**: When an embedded document request
+  fails `host_cookie` authentication, AtlasClaw returns a styled inline `403`
+  HTML page (`Cache-Control: no-store`) instead of issuing a `302` redirect to
+  `/login`.
+- **Tenant-scoped usernames**: For non-default tenants, `host_cookie` database
+  usernames are scoped as `<tenant>:<subject>` (and `default:<subject>` when a
+  default-tenant subject contains `:`), with SHA-256 suffix truncation above
+  100 characters and form-encoded display name decoding (`unquote_plus`).
+- **Config surface & locale precedence**: In addition to `surface=menu` and
+  `surface=floating`, embedded integrations can mount `surface=config` with
+  opt-in `auto_height=1` layout for host-embedded configuration views. UI
+  locale resolution prioritizes URL `?lang=` over saved locale and browser
+  locale.
 
 ## HostApp Provider Cookie Configuration {#provider-cookie-configuration}
 

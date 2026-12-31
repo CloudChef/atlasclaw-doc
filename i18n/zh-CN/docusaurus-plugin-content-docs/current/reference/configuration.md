@@ -83,10 +83,14 @@ sidebar_position: 1
     },
     "pool_size": 5,
     "max_overflow": 10,
+    "pool_pre_ping": true,
+    "pool_recycle": 1800,
     "echo": false
   }
 }
 ```
+
+MySQL 连接池默认开启 `database.pool_pre_ping: true` 与 `database.pool_recycle: 1800` 秒（`-1` 关闭回收），以自动从空闲断连恢复。
 
 ### Auth Section {#auth-section}
 
@@ -199,6 +203,19 @@ Provider schema 会定义 `default_auth_type`、各 `auth_modes` 的必填字段
 ## Secret 管理 {#secret-handling}
 
 不要提交 API Key、Cookie、Provider Token、Channel Secret 或模型 Token。优先使用环境变量或部署支持的加密配置。轮换 Secret 时，应通过对应配置入口更新，不要直接修改运行时产物。
+
+v1.1 起无内置默认密钥，启动前必须配置：
+
+- `ATLASCLAW_ENCRYPTION_KEY`：数据库初始化前强制校验，用于加密数据库模型密钥、Provider 配置、渠道密钥以及用户级 Provider Token（`user_provider_configs`，AES-256-GCM）。
+- `ATLASCLAW_JWT_SECRET`（或非空 `auth.jwt.secret_key`）：所有非匿名认证模式均强制要求；认证中间件初始化异常时 fail-closed。
+- Webhook 密钥环境变量（`webhook.systems[].sk_env`）：对未展开的 `${...}` 占位符、未设置的大写变量名及已知示例值 fail-closed。
+
+从旧版本升级存在历史默认密钥密文时，使用 `python -m app.atlasclaw.db.reencrypt_secrets --check` 与 `--apply` 完成迁移。
+
+## 零 Token 启动与回答流式输出 {#tokenless-and-streaming}
+
+- 全新部署允许 `model.tokens` 为空数组（`[]`），启动后直接在 `/models` 添加并热加载模型，无需重启。
+- 直接回答与只读工具回复支持流式输出和中间阶段进度反馈。
 
 ## 回复语言
 

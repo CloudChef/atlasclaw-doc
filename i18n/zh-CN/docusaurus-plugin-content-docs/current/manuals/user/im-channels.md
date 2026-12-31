@@ -10,13 +10,15 @@ sidebar_position: 5
 
 ## 用户流程 {#user-workflow}
 
-1. 打开 `/channels`。
+1. 从个人下拉菜单打开 **IM Config**（`/channels`）。
 2. 选择渠道类型。
 3. 创建连接。
 4. 选择连接模式。
 5. 填写必填字段。
 6. 验证或检查配置。
 7. 根据需要启用、禁用、编辑或删除连接。
+
+个人 IM 配置页专注于管理渠道连接本身；个人 API 访问令牌与 Provider Tokens 均在独立的 [访问令牌](/manuals/user/access-tokens) 页面（`/account/tokens`）管理。
 
 连接名称只用于你自己管理。建议使用能识别上游机器人或群组的名称，例如 `team-oncall-dingtalk` 或 `personal-feishu`。
 
@@ -60,7 +62,7 @@ Long Connection 适合交互式机器人对话；Webhook 更适合简单外发�
 | WebSocket | `bot_id`、`bot_secret` | 智能机器人长连接。 |
 | Webhook | `webhook_url` | 群机器人 Webhook。 |
 
-WebSocket 支持双向智能机器人会话；Webhook 用于向群机器人 endpoint 发送消息。
+WebSocket 支持双向智能机器人会话；Webhook 用于向群机器人 endpoint 发送消息。校验已处于健康连接状态的企微 WebSocket 配置时，AtlasClaw 会复用当前健康长连接，避免额外探测连接踢掉线上会话。
 
 ## 启用、禁用、编辑和删除 {#enable-disable-edit-delete}
 

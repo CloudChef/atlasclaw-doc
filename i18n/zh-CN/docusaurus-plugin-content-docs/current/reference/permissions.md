@@ -16,9 +16,10 @@ sidebar_position: 3
 | `tokens` | `view`、`create`、`edit`、`delete`、`manage_permissions` |
 | `agent_configs` | `view`、`create`、`edit`、`delete`、`manage_permissions` |
 | `provider_configs` | `view`、`create`、`edit`、`delete`、`manage_permissions` |
+| `provider_management` | `view`、`enable_disable`、`configure_models`、`manage_permissions` |
 | `model_configs` | `view`、`create`、`edit`、`delete`、`manage_permissions` |
 | `skills` | `view`、`enable_disable`、`manage_permissions`、`skill_permissions` |
-| `providers` | `manage_permissions`、`provider_permissions` |
+| `providers` | `manage_permissions`、`provider_permissions`（含扩展声明的 `operation_permissions` 与 `role_resource_scope`） |
 
 ## 内置默认值 {#built-in-defaults}
 
@@ -38,9 +39,10 @@ sidebar_position: 3
 | `tokens` | 管理员模型 Token 配置，不是用户自有 Provider Token。 |
 | `agent_configs` | 数据库型 Agent 配置；文件型 Agent 需编辑文件。 |
 | `provider_configs` | Provider 实例和共享实例配置。 |
-| `model_configs` | 模型端点和模型 Token 配置。 |
+| `provider_management` | `/admin/providers` 中的全局 Provider 启停与三层模型路由策略，与运行时执行权限（`providers` / `skills`）相互独立。 |
+| `model_configs` | 模型端点、连通性验证和模型 Token 配置。 |
 | `skills` | 模块权限控制管理能力，逐 Skill 条目控制运行时可用性。 |
-| `providers` | 逐 Provider 实例条目控制运行时访问。 |
+| `providers` | 逐 Provider 实例条目控制运行时访问，同时承载扩展包声明的 `runtime.operation_permissions` 操作开关与 `runtime.role_resource_scope` 资源范围授权。 |
 
 ## 运行时访问 Checklist {#runtime-access-checklist}
 

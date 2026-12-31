@@ -55,7 +55,14 @@ Tool 结果可以包含 `_internal`，用于保存当前请求 trace、所选 Pr
 
 ## 运维规则 {#operational-rule}
 
-技能缺失或被禁用时，Agent 应说明访问阻塞，而不是假装能力可用。
+当技能或 Provider 缺失、被禁用或不可用时，Agent 会如实说明阻塞原因，不会虚构能力，也不会将不可用 Provider 的请求错误导向脚手架类 Skill。
+
+## 标准 Skill 运行时、跨模型阶段交接与 Host 上下文 {#standard-runtime-and-routing}
+
+- **标准本地执行（`execution: standard`）**：声明 `execution: standard` 的 Provider 技能或独立技能可使用标准本地工具（`skill_read`、`skill_write`、`skill_exec`），并具备加固后的运行时 `PATH`、用户隔离工作目录、CJK 文件名及鉴权导出下载支持。
+- **跨模型阶段交接**：当 Skill 在 [Provider 管理](/manuals/administrator/provider-management) 中绑定或继承了特定模型时，Core 在独立执行阶段切换目标模型并传递共享任务上下文、工具结果、文件与产物，不污染共享 Agent 实例。
+- **进程内 `provider_context` 注入（Host API 1.1）**：Provider 的进程内 Skill 工具（`file.py:callable`）可声明 `provider_context` 参数，以获得与 Provider HTTP 路由一致的 `ProviderHttpContext`（含 `host.cache`、`host.db`、`run_text`、`run_visual`、`run_grounded_text`、`allowed_operations`）；该参数会自动从模型可见的 Schema 中移除。
+- **SSRF 防护**：内置网页抓取（`fetch`）与浏览器（`browser`）工具对导航及页面子请求均强制执行公网地址 SSRF 校验（拦截内网网段、IPv4-mapped IPv6 及 `169.254.169.254`、`100.100.100.200`、`fd00:ec2::254`、`metadata.goog` 等元数据地址）。
 
 ## Skill 生命周期 {#skill-lifecycle}
 

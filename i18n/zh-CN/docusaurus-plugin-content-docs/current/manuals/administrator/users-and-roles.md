@@ -12,8 +12,8 @@ AtlasClaw 使用 workspace 角色控制管理权限。Provider 运行时操作�
 
 | 角色 | 标识符 | 用途 |
 | --- | --- | --- |
-| Administrator | `admin` | 管理 workspace 配置和访问控制。 |
-| Standard User | `user` | 默认协作角色，拥有已注册 Skill、Provider 实例和 Channel 类型的运行时访问权。 |
+| 平台管理员（Platform Admin） | `admin` | 管理 workspace 配置和访问控制。 |
+| 普通用户（General User） | `user` | 默认协作角色，拥有已注册 Skill、Provider 实例和 Channel 类型的运行时访问权。 |
 | Viewer | `viewer` | 审计和监督场景的只读角色。 |
 
 ## 用户管理 {#user-management}
@@ -26,7 +26,13 @@ AtlasClaw 使用 workspace 角色控制管理权限。Provider 运行时操作�
 
 ## 权限模型 {#permission-model}
 
-权限按模块分组，包括 `users`、`roles`、`channels`、`tokens`、`agent_configs`、`provider_configs`、`model_configs`、`skills` 和 `providers`。
+权限按模块分组，包括 `users`、`roles`、`channels`、`tokens`、`agent_configs`、`provider_configs`、`provider_management`（`view` / `enable_disable` / `configure_models` / `manage_permissions`）、`model_configs`、`skills` 和 `providers`（含实例访问权及 Provider 扩展声明的 `operation_permissions` 与 `role_resource_scope` 资源范围授权）。
+
+## Provider 扩展操作与共享资源授权 {#provider-extension-permissions}
+
+扩展型 Provider 可在 `provider.schema.json` 中声明细粒度操作开关（`runtime.operation_permissions`）与角色级资源范围接口（`runtime.role_resource_scope`）。**角色管理**会按当前界面语言自动渲染对应权限项与资源分配面板（包括免外部凭据的扩展型 Provider），无需修改 Core 前端即可按角色开放特定操作或共享资料可见范围。
+
+运行时授权刷新失败会通过独立初始化的授权日志记录器输出结构化诊断信息，便于排障定位。
 
 ## 内置角色行为 {#built-in-role-behavior}
 

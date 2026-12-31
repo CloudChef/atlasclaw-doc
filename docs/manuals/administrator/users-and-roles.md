@@ -13,8 +13,8 @@ actions still execute under the authenticated user's real upstream identity.
 
 | Role | Identifier | Purpose |
 | --- | --- | --- |
-| Administrator | `admin` | Full administrative access to workspace configuration and access control. |
-| Standard User | `user` | Default collaborator role with runtime access to registered skills, provider instances, and channel types. |
+| Platform Admin | `admin` | Full administrative access to workspace configuration and access control. |
+| General User | `user` | Default collaborator role with runtime access to registered skills, provider instances, and channel types. |
 | Viewer | `viewer` | Read-only role for audit and oversight workflows. |
 
 ## User Management {#user-management}
@@ -43,12 +43,28 @@ Permissions are grouped by module:
 - `tokens`
 - `agent_configs`
 - `provider_configs`
+- `provider_management` (`view`, `enable_disable`, `configure_models`, `manage_permissions`)
 - `model_configs`
 - `skills`
-- `providers`
+- `providers` (instance access plus declared provider extension `operation_permissions` and `role_resource_scope` assignments)
 
 Use custom roles when an operator needs access to one module without full admin
 privileges.
+
+## Provider Extension Operations and Resource Scopes {#provider-extension-permissions}
+
+Extension providers can declare fine-grained operation toggles
+(`runtime.operation_permissions`) and role-scoped resource assignment endpoints
+(`runtime.role_resource_scope`) in `provider.schema.json`. **Role Management**
+renders these controls dynamically using the active UI locale—even for
+credential-less extension-only providers—so administrators can grant specific
+provider capabilities (such as running an advisory check, maintaining a shared
+library, or viewing system audit logs) and assign shared resources per role
+without custom Core UI code.
+
+Runtime authorization refreshes emit structured logs through the initialized
+runtime authorization logger so permission refresh failures remain observable
+during troubleshooting.
 
 ## Built-In Role Behavior {#built-in-role-behavior}
 

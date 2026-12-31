@@ -16,11 +16,17 @@ runtime rules. Provider documentation explains what a concrete integration does.
 
 This documentation currently includes detailed guidance for:
 
-- [SmartCMP Provider](/provider-integration/smartcmp/overview) — cloud service requests, approvals, resource operations, alarms, cost optimization, and security compliance.
-- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — check OS and software support lifecycles (EOL) and High/Critical security advisories through Chat or API, with zero instance configuration.
+- [SmartCMP Provider](/provider-integration/smartcmp/overview) — cloud service requests, approvals, resource operations, enriched alert analysis, cost optimization, and security compliance.
+- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — extension-only provider (zero instance setup) for analyzing OS and software support lifecycles (EOS, EOL, extended ELS/EUS/ESM plans) and High/Critical CVE advisories via Chat or cached HTTP API.
+- [Document Audit Provider](/provider-integration/audit-report/overview) — opt-in extension provider (`audit-report`, UI name **File Audit**) for local CPU document desensitization, role-authorized rule snapshots, multimodal review, and compliance-audited report delivery.
 
-Other providers can be added here when their package contracts and workflows are
-stable enough for end-user documentation.
+Other packages in `atlasclaw-providers` (such as `markdown-vault`—which persists
+and exposes `knowledge_no` and valid `source_url` metadata—Jira, GitHub, and
+shared document skills like `pptx` with full detail-slide table/bullet
+rendering) follow the same provider loading and extension contracts. See
+[Provider Extension Platform](/provider-integration/provider-extensions) for
+shared UI, HTTP, Agent Host, model bridge, shared cache, and managed database
+capabilities available to every provider.
 
 ## What Belongs Here {#what-belongs-here}
 

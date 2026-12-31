@@ -13,37 +13,48 @@ configuration values.
 
 ## Minimal Configuration {#minimal-configuration}
 
+AtlasClaw supports tokenless startup (`"tokens": []`). Provide required
+runtime secrets (`ATLASCLAW_JWT_SECRET` and `ATLASCLAW_ENCRYPTION_KEY`) in the
+process environment, then add models through **Model Management** (`/models`)
+or pre-configure file tokens under `model.tokens`:
+
 ```json
 {
   "providers_root": "../atlasclaw-providers/providers",
   "model": {
-    "primary": "main",
-    "tokens": [
-      {
-        "id": "main",
-        "provider": "openai",
-        "model": "gpt-4.1",
-        "base_url": "https://api.openai.com/v1",
-        "api_key": "${OPENAI_API_KEY}",
-        "api_type": "openai",
-        "priority": 0,
-        "weight": 100,
-        "context_window": 128000
-      }
-    ]
+    "tokens": []
+  },
+  "auth": {
+    "enabled": true,
+    "provider": "local",
+    "jwt": {
+      "secret_key": "${ATLASCLAW_JWT_SECRET}"
+    }
   }
 }
 ```
 
+For GitOps or automated deployments, you can still declare static tokens under
+`model.tokens` with `${ENV_VAR}` references; they appear as read-only
+file-configured entries alongside UI-managed database models.
+
 ## Important Settings {#important-settings}
 
 - `providers_root`: directory containing provider packages.
-- `model`: model provider and token settings used by the agent runtime.
-- `auth`: authentication provider and local login settings.
+- `model`: optional pre-configured model tokens and generation defaults (`tokens`
+  may be empty when models are configured through the Web UI).
+- `auth`: authentication provider and JWT settings. Non-anonymous modes require
+  a non-empty JWT signing secret (`ATLASCLAW_JWT_SECRET`).
+- `ATLASCLAW_ENCRYPTION_KEY`: required environment variable validated on startup
+  before database initialization (no built-in default).
 - `workspace.path`: storage root for agents, users, sessions, memory, and runtime
   state.
+- `database`: SQLite or MySQL settings. For MySQL, `pool_pre_ping` defaults to
+  `true` and `pool_recycle` defaults to `1800` seconds (`-1` disables) to
+  recover cleanly from idle connection drops.
 - `service_providers`: provider instance configuration loaded into the provider
-  registry.
+  registry. Opt-in packages declaring `requires_config_entry: true` are loaded
+  only when explicitly configured here.
 
 ## Full Configuration Skeleton {#full-configuration-skeleton}
 

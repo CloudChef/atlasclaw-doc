@@ -84,8 +84,33 @@ does not remove other authorized Skills or Tools from the ordinary Chat turn.
 
 ## Operational Rule {#operational-rule}
 
-If a skill is missing or disabled, the agent should explain the access blocker
-instead of inventing capabilities.
+If a skill or provider is missing, disabled, or unavailable, the agent explains
+the access blocker instead of inventing capabilities or diverting unavailable
+provider requests into unrelated scaffolding skills.
+
+## Standard Skill Runtime, Model Routing, and Host Context {#standard-runtime-and-routing}
+
+- **Standard local execution (`execution: standard`)**: Provider-owned or
+  standalone skills declaring `execution: standard` can use the local standard
+  runtime (`skill_read`, `skill_write`, `skill_exec`) with hardened runtime
+  `PATH`, workspace-scoped export downloads, CJK filename support, and
+  normalized user work directory isolation.
+- **Cross-skill model stage handoff**: When a skill has an explicit or
+  inherited model binding in
+  [Provider Management](/manuals/administrator/provider-management), Core runs
+  that skill in a bounded execution stage using the resolved model while
+  carrying forward shared task context, tool results, files, and artifacts.
+- **In-process `provider_context` injection (Host API 1.1)**: An in-process
+  provider Skill callable (`file.py:callable`) may declare a `provider_context`
+  keyword parameter to receive the same `ProviderHttpContext` (`host.cache`,
+  `host.db`, `run_text`, `run_visual`, `run_grounded_text`,
+  `allowed_operations`) used by provider HTTP routes. Core strips this
+  parameter from the model-facing schema.
+- **SSRF and network guards**: Built-in `fetch` and `browser` tools enforce
+  public-URL SSRF checks (blocking private ranges, IPv4-mapped IPv6 addresses,
+  and cloud metadata endpoints such as `169.254.169.254`, `100.100.100.200`,
+  `fd00:ec2::254`, and `metadata.goog`) across navigation and subresource
+  requests.
 
 ## Skill Lifecycle {#skill-lifecycle}
 

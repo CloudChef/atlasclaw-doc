@@ -23,14 +23,16 @@ Provider 技能从 SmartCMP Provider 包加载，并带有 Provider 命名空间
 
 | Skill | 类型 | 主要操作 |
 | --- | --- | --- |
-| `datasource` | 只读发现 | 服务目录、业务组、模板、镜像、资源详情。 |
+| `datasource` | 只读发现 | 服务目录、业务组、应用系统直查（`smartcmp_list_applications`，支持不传业务组直接列出或按组 ID/名称过滤）、模板、镜像、资源详情。 |
 | `resource-pool` | 只读目录 | 列出和过滤资源池。 |
-| `resource` | 目录、分析协调和 day-2 | 列资源或云主机、查看详情、分析单个资源的安全状态及关联 CMP 违规、协调只读综合分析，并执行受支持的资源操作。 |
+| `resource` | 目录、分析协调和 day-2 | 列资源或云主机（兼容 `snake_case` 与 `exts.storage` 磁盘摘要）、查看详情、透出 OS/软件 Context 属性、分析安全状态及关联 CMP 违规、协调只读综合分析，并执行受支持的资源操作。 |
 | `request` | 申请和状态 | 构造并提交 SmartCMP 服务或资源申请；按 Request ID 查询已提交申请状态。 |
-| `approval` | 流程 | 列出待审批、同意、拒绝。 |
-| `alarm` | 监控 | 列出和分析告警，或根据组件监控模型分析资源健康。 |
+| `approval` | 流程 | 列出待审批、查看含 `catalog_id` 的详情、同意、拒绝。 |
+| `alarm` | 监控 | 列出告警、结合依赖组件指标与 ES 执行日志开展单告警深度分析、执行合法状态操作（`mute`/`resolve`，仅已静音告警可 `reopen`，已解决告警禁止重新打开），或根据组件监控模型分析资源健康。 |
 | `cost-optimization` | FinOps | 列出和分析建议、直接分析资源、对已有发现执行原生修复并跟踪执行。 |
 | `security-compliance` | 安全分析与状态处理 | 查看 CMP 全局 Security 状态、列出安全违规、重新分析单条违规，并在不整改资源的前提下显式确认将其状态标记为 FIXED。 |
+| `preapproval-agent` | Agent 编排流程 | 通过 `request.catalog_id` 读取服务目录预审规则（`# Pre Approval Instructions`）并执行审批预审，支持 Robot Profile 与个人访问令牌 Webhook（锁定 `webhook_request_id` 防跨单）。 |
+| `request-decomposition-agent` | Agent 编排流程 | 显式声明目录发现与拆解工具，将自然语言需求拆解为可审核的申请草稿，或在授权 Robot Profile / 个人访问令牌 Webhook 模式下提交子申请。 |
 | `form-designer` | 只读编辑辅助 | 读取已保存的表单定义并生成完整、规范化的替换 schema。 |
 | `script-designer` | 只读编辑辅助 | 读取已保存的脚本并为其 `content` 字段生成完整替换内容。 |
 | `optimization-policy-designer` | 只读编辑辅助 | 读取成本优化策略并生成替换 `ruleContent` 和需要变更的字段。 |

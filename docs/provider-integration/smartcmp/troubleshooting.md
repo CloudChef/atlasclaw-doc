@@ -16,8 +16,8 @@ and was restarted after the provider package was added.
 
 ## User Token Missing {#user-token-missing}
 
-Ask the user to configure a SmartCMP token in Account Settings. Confirm the
-provider instance uses `auth_type: "user_token"`.
+Ask the user to configure a SmartCMP token under **Provider Tokens** on
+`/account/tokens`. Confirm the provider instance uses `auth_type: "user_token"`.
 
 ## Shared Token Fails {#shared-token-fails}
 

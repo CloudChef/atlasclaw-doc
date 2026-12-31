@@ -16,9 +16,14 @@ Provider 包通常包含：
 providers/<provider-name>/
 ├── PROVIDER.md
 ├── provider.schema.json
+├── runtime-api.json            # 可选 HTTP API 路由清单
+├── dbschema.json               # 可选 Core 托管关系数据库与 ACL 清单
 ├── README.md
 ├── pyproject.toml              # Provider 提供可导入 Python 包时使用
 ├── assets/
+├── ui/                         # 可选同源沙箱 UI 扩展资源
+├── api/                        # 可选异步 HTTP 路由处理模块
+├── db/                         # 可选 SQLAlchemy 表定义（TABLES）
 ├── src/<provider_package>/     # 可复用 API、领域、模型和服务代码
 ├── assistant_context/          # 可选页面 Context 清单与 callable
 └── skills/                     # AtlasClaw Adapter
@@ -80,13 +85,12 @@ Provider Adapter 应保持该 metadata 精简，只保留下一步必需的精�
 | Provider 出现但没有 Skill | `skills/` 结构或 `SKILL.md` 缺失。 |
 | 配置表单缺字段 | `provider.schema.json` 缺失或无效。 |
 
-## 扩展型 Provider 与 HTTP 运行时 {#provider-http-runtime}
+## 扩展型 Provider、显式启用与平台能力 {#provider-http-runtime}
 
-Provider 除提供对话技能外，还可通过在 `provider.schema.json` 旁提供 `runtime-api.json` 对外暴露直接调用的 HTTP API。AtlasClaw Core 会统一将其挂载在 `/api/providers/{provider_type}/{instance}/{path}` 下，并负责登录鉴权、角色权限校验、请求体大小限制及错误隔离。
+基于版本化的 [Provider 扩展平台能力](/provider-integration/provider-extensions)，Provider 不再局限于对话工具，可完整复用 Core 托管能力：
 
-在部署与运维扩展型 Provider 时，建议了解以下两项特性：
+- **免配置扩展包（`extension_only: true`，自动 `default`）**：不依赖外部租户凭据的包（例如 [Ops Advisory](/provider-integration/ops-advisory/overview)）自动暴露内置 `default` 实例，无需实例表单。
+- **显式 Opt-in 扩展包（`requires_config_entry: true`）**：声明 `requires_config_entry: true` 的包（例如 [文档智鉴（文件审核）](/provider-integration/audit-report/overview)）默认关闭，必须在 `atlasclaw.json` 的 `service_providers` 中显式配置并重启后才会加载；仅放包或保存数据库记录不会启用。
+- **完整平台积木**：支持左侧导航 UI 页面（`extensions.ui`）、HTTP 路由（`runtime-api.json`）、固定 Skill Agent 编排（`context.host.agent`）、Core 路由的文本/视觉/可选联网搜索模型桥接、跨节点共享缓存（`extensions.cache.namespaces`）、Core 托管关系数据库（`dbschema.json`）以及角色级操作/资源授权（`runtime.operation_permissions` / `runtime.role_resource_scope`）。
 
-- **免配置扩展型 Provider**：不依赖外部业务系统凭据的 Provider（例如 [Ops Advisory](/provider-integration/ops-advisory/overview)）会自动启用内置的 `default` 实例。管理员无需在界面新建实例配置，只需确认包已加载、按需绑定模型，并在**角色管理**中开放对应权限即可使用。
-- **集群共享缓存与联网能力**：扩展型 Provider 可将核查结果写入 AtlasClaw 共享数据库，高可用集群下所有节点自动复用缓存、无需逐节点配置（MySQL 环境升级时需执行 `alembic upgrade head`）。对于依赖实时联网核查的 Provider，需为其绑定支持原生联网搜索的模型；其 HTTP 接口与对话技能共用同一套权限控制与后端逻辑。
-
-如需编写新的 Provider 包，完整开发契约请参阅 [Core Provider 扩展标准](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md) 与 [Core 运行时清单契约](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest)。
+详见 [Provider 扩展平台能力](/provider-integration/provider-extensions)、[Core Provider 扩展标准](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md) 与 [Core 运行时清单契约](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest)。

@@ -29,12 +29,18 @@ IM 渠道对话的调用路径是 `IM 工具 -> IM 渠道 -> Agent -> Provider`�
 
 1. 向管理员确认哪个 Provider 实例需要用户 Token。
 2. 从上游 Provider 系统获取 Token。
-3. 打开 Account Settings，找到 Provider Tokens。
+3. 从个人下拉菜单打开**访问令牌**（`/account/tokens`），找到 **Provider Tokens** 卡片。
 4. 选择 Provider 类型和实例名。
 5. 粘贴 Token 并保存。
 6. 重试之前失败的对话请求。
 
 Provider Token 绑定到 Provider 类型和实例名。如果管理员创建了新的 Provider 实例，即使上游 Token 值相同，也可能需要为新实例重新保存。
+
+## 加密存储与边界 {#storage-and-security}
+
+个人 Provider Token 采用 **AES-256-GCM** 加密存储于数据库 `user_provider_configs` 表（迁移 `018`，使用部署环境的 `ATLASCLAW_ENCRYPTION_KEY`）。历史 `user_setting.json` 仅保留为只读回退，数据库记录在所有 API 与运行时调用中始终优先。
+
+`/account/tokens` 页面同时提供**API 访问令牌**（用于外部客户端访问 AtlasClaw）与 **Provider Tokens**（用于 AtlasClaw 访问外部上游系统）两张独立卡片，用途相互独立，请勿混用；个人 AtlasClaw API 令牌说明见 [访问令牌](/manuals/user/access-tokens)。
 
 ## 轮换 {#rotation}
 

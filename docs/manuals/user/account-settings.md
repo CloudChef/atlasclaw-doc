@@ -39,10 +39,11 @@ system.
 - Report unexpected role or provider access to an administrator.
 - Log out from shared machines after using AtlasClaw.
 
-## Administrator Access Tokens
+## Personal Access Tokens and Provider Tokens {#personal-access-tokens}
 
-Administrators can create, list, and revoke their AtlasClaw access tokens from Account Settings. Copy a newly created token immediately: its plaintext is displayed only once, and the server stores only a digest. These tokens authenticate API clients to AtlasClaw; they are separate from credentials for external providers.
-
-Send the token as `Authorization: Bearer <token>`. Requests use the owner's current permissions. Revocation, owner deactivation, and role changes affect subsequent requests immediately. Token-authenticated requests cannot create, list, or revoke access tokens.
-
-To rotate a token, create a replacement through an administrator session, update and verify the client, then revoke the old token. Never paste access tokens into chat.
+Personal AtlasClaw **API Access Tokens** (available to all active interactive
+users, not administrators only) and personal **Provider Tokens** are managed on
+the dedicated **Access Tokens** page at `/account/tokens`. See
+[Access Tokens](/manuals/user/access-tokens) for AtlasClaw API token management
+and [Provider Tokens](/manuals/user/provider-tokens) for upstream provider
+credentials.

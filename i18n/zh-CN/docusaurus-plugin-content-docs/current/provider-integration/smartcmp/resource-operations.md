@@ -12,7 +12,12 @@ SmartCMP resource 技能支持资源浏览、单资源综合分析和部分 day-
 
 用户可以列出资源、筛选云主机、按 ID 查看资源，并使用薄 AtlasClaw Skill Adapter 调用 typed Provider operation 后返回的标准化资源视图。
 
-典型发现操作包括：列出全部资源、列出全部云主机、按关键字过滤、按资源 ID 刷新并分析单台主机、获取资源详情用于安全分析或排障。
+典型发现操作包括：
+
+- 列出全部资源或全部云主机；
+- 直接列出当前用户可见的应用系统（`smartcmp_list_applications`，无需先查询业务组 UUID，支持不传过滤条件直接列出全部，或按 `business_group_id` / `business_group_name` 过滤）；
+- 按关键字过滤云主机并查看标准化磁盘摘要（同时兼容 camelCase、`snake_case` 磁盘摘要字段及 `exts.storage`）；
+- 按资源 ID 刷新并分析单台主机，或获取资源详情用于安全分析与排障。
 
 ## 资源综合分析 {#comprehensive-resource-analysis}
 
@@ -27,7 +32,7 @@ SmartCMP resource 技能支持资源浏览、单资源综合分析和部分 day-
 
 安全违规覆盖状态必须明确呈现。即使清单覆盖不完整，也必须报告所有精确匹配。只有完整覆盖且没有匹配时，才能得出“没有关联违规”的结论；部分覆盖或失败覆盖都不能证明违规不存在。
 
-该操作根据当前资源对象动态生成。用户进入另一个受支持的 SmartCMP 页面时，悬浮助手会解析新的 Context；之后携带旧 Context 提交的 Chat turn 会被拒绝，已经通过提交校验的 turn 则继续使用普通 Chat 运行时。
+该操作根据当前资源对象动态生成。除上述四个 SmartCMP 分析维度外，嵌入式资源 Context 解析器还会透出安全的只读 OS 与软件属性（`os_type`、`os_description`、`image_name`、`architecture`、`engine`、`engine_version`、`softwares`、`support_plan`、`support_status`、`cve_risk_level`），便于用户在云主机/资源详情页直接联动 [Ops Advisory](/provider-integration/ops-advisory/overview) 核查操作系统与中间件的 EOS/EOL、扩展支持状态及 High/Critical CVE。用户进入另一个受支持的 SmartCMP 页面时，悬浮助手会解析新的 Context；之后携带旧 Context 提交的 Chat turn 会被拒绝，已经通过提交校验的 turn 则继续使用普通 Chat 运行时。
 
 ## 操作 {#operations}
 

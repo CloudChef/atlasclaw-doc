@@ -8,7 +8,8 @@ sidebar_position: 2
 
 ## 运行时 API {#runtime-apis}
 
-- `/api/health`
+- `/api/health`（含 `model_ready` 与 `active_model_count`）
+- `/api/agent/model-status`
 - `/api/agent/capabilities`
 - `/api/agent/run`
 - `/api/agent/runs/{run_id}`
@@ -53,7 +54,15 @@ Bootstrap 使用已配置的默认内嵌 Provider 分别校验独立的 `menu` �
 - `/api/users/me/provider-settings`
 - `/api/roles`
 - `/api/model-configs`
+- `/api/model-configs/verify`
+- `/api/model-usage`
 - `/api/provider-configs`
+- `/api/provider-management/providers`
+- `/api/provider-management/providers/{provider_type}/{instance_name}`
+- `/api/provider-management/providers/{provider_type}/{instance_name}/activation`
+- `/api/provider-management/standalone-skills`
+- `/api/provider-management/standalone-skills/{skill_id}/model-policy`
+- `/api/provider-management/model-options`
 - `/api/agent-configs`
 - `/api/token-configs`
 - `/api/channels`
@@ -89,17 +98,24 @@ Bootstrap 使用已配置的默认内嵌 Provider 分别校验独立的 `menu` �
 
 本页是高层路由地图，不替代 OpenAPI。请求和响应结构以运行服务的 OpenAPI schema 为准。管理 API 受权限控制，运行时 API 还会按角色和 Provider 实例访问过滤 Skill 与工具。
 
-## v1.0.1 新增 API
+## 访问令牌、附件与扩展运行时 API {#v1-1-api-additions}
 
 | 路由 | 用途 |
 | --- | --- |
-| `POST /api/access-tokens` | 创建管理员拥有的令牌；明文仅返回一次。 |
+| `POST /api/access-tokens` | 为当前活跃交互用户创建个人访问令牌；明文仅返回一次。 |
 | `GET /api/access-tokens` | 列出自己的令牌元数据。 |
-| `DELETE /api/access-tokens/{token_id}` | 撤销自己的令牌。 |
-| `POST /api/chat/attachments` | 上传经过验证的聊天图片。 |
-| `GET /api/chat/attachments/{attachment_id}/content` | 读取有权访问的图片附件。 |
+| `DELETE /api/access-tokens/{token_id}` | 立即撤销自己的令牌。 |
+| `POST /api/chat/attachments` | 上传经过验证的聊天图片（PNG/JPEG/WebP，≤5 MiB）或文档（PDF/DOCX/TXT/MD/CSV/JSON，≤20 MiB）。 |
+| `GET /api/chat/attachments/{attachment_id}/content` | 读取有权访问的附件。 |
 | `DELETE /api/chat/attachments/{attachment_id}` | 删除符合条件的草稿附件。 |
 | `GET /api/sessions/{session_key}/input-capabilities` | 查询会话实际可用的输入能力。 |
-| `/api/providers/{provider_type}/{provider_instance}/{declared_path}` | 按声明的方法和访问策略分发 Provider HTTP 操作。 |
+| `GET /api/agent/model-status` | 查询是否存在至少一个可用于对话的活跃模型。 |
+| `POST /api/model-configs/verify` | 探测模型端点连通性（内置 SSRF 与密钥防外泄保护）。 |
+| `GET /api/model-usage` | 查询模型调用记录及按 Key / `(Key, Model)` 聚合的真实用量统计。 |
+| `GET /api/ui/extensions` | 发现当前用户有权限访问的 Provider 左侧导航 UI 扩展。 |
+| `GET /api/ui/extensions/{provider_type}/{nav_id}/{path}` | 提供已声明 Provider UI 扩展的静态资源。 |
+| `/api/providers/{provider_type}/{provider_instance}/{declared_path}` | 按声明的方法、RBAC 与 `required_operation` 分发 Provider HTTP 操作（JSON 或二进制）。 |
+| `/api/providers/{provider_type}/{provider_instance}/storage/{resource}` | 受能力令牌（`X-AtlasClaw-Storage-Capability`）保护的核心托管 Provider 存储 CRUD 适配端点。 |
+| `POST /api/webhook/dispatch` | 通过系统 Webhook 密钥（`X-AtlasClaw-SK`）或个人用户访问令牌（`Authorization: Bearer <token>`）派发 Provider Markdown 技能。 |
 
-访问令牌管理要求使用管理员会话，不接受 API 令牌认证。附件路由实施已认证用户和会话的所有权检查。Provider 运行时路由实施实例 RBAC 和清单中的访问策略。
+访问令牌管理向所有活跃交互用户开放，且拒绝 API 令牌嵌套管理。附件路由实施用户与会话所有权检查；Provider 运行时路由实施实例 RBAC、全局启停及清单操作权限校验。

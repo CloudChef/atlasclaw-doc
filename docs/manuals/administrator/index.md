@@ -15,9 +15,11 @@ provider configs, tokens, skills, and provider runtime access.
 
 ## Common Tasks {#common-tasks}
 
-- Create users and assign roles.
-- Configure model providers and model tokens.
-- Register provider instances.
+- Create users and assign roles (including provider extension operations and
+  resource scopes).
+- Configure model providers, test connectivity, and review real usage metrics.
+- Register provider instances and manage global activation and model routing in
+  [Provider Management](/manuals/administrator/provider-management).
 - Govern channel permissions.
 - Customize the main agent name, style, behavior, and memory.
 - Troubleshoot permission and runtime errors.
@@ -49,7 +51,7 @@ Most administration work falls into four loops:
 | Loop | Questions to answer | Primary pages |
 | --- | --- | --- |
 | Access | Who can log in, which roles do they have, and which provider instances can they use? | Users, Roles, Provider Instances |
-| Runtime | Which models, tokens, providers, and skills are active? | Model Configs, Provider Instances |
+| Runtime | Which models, tokens, providers, and skills are active, and how is usage distributed? | Model Configs, Provider Instances, Provider Management |
 | Experience | What name, tone, avatar, and guidance does the agent present? | Agent Customization |
 | Operations | Which credentials are failing, which channels are disconnected, and which permissions block a request? | Troubleshooting, Channel Governance |
 

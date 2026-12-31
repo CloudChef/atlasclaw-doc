@@ -15,6 +15,11 @@ Administrators configure provider instance fields such as base URL, shared
 provider token, credential mode, active state, and instance name. Concrete
 fields come from the provider's `provider.schema.json`.
 
+Instance records are maintained under `service_providers` in `atlasclaw.json`
+or through `/api/provider-configs`; global activation and model binding for
+configured instances are managed in **Provider Management**
+(`/admin/providers`).
+
 ## Runtime Access {#runtime-access}
 
 Provider runtime access is controlled separately from provider instance
@@ -74,7 +79,21 @@ treated as an access migration.
    Provider Tokens.
 8. Test a read-only provider skill before enabling write or approval workflows.
 
-## Provider-Specific Setup {#provider-specific-setup}
+## Provider-Specific Setup and Global Model Routing {#provider-specific-setup}
+
+- Use [Provider Management](/manuals/administrator/provider-management)
+  (`/admin/providers`) to globally enable/disable configured instances and bind
+  allowed or default models to Providers, Provider Skills, and Standalone
+  Skills.
+- **Extension-only vs. Opt-in packages**:
+  - Providers declaring `catalog.extension_only: true` without
+    `requires_config_entry` (such as [Ops Advisory](/provider-integration/ops-advisory/overview))
+    automatically expose an implicit `default` instance with zero instance form
+    setup.
+  - Providers declaring `catalog.requires_config_entry: true` (such as
+    [Document Audit](/provider-integration/audit-report/overview)) stay disabled
+    by default until explicitly configured under `service_providers` in
+    `atlasclaw.json` and restarted.
 
 Provider-specific setup is documented under Provider Integration. Use that
 section for concrete auth modes, user token setup, provider schemas, and

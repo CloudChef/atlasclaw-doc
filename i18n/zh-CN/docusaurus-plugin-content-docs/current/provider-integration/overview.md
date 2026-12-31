@@ -14,10 +14,11 @@ Core 文档解释 AtlasClaw 如何加载 Provider 并执行共享运行时规则
 
 当前详细覆盖以下 Provider：
 
-- [SmartCMP Provider](/provider-integration/smartcmp/overview) — 云服务申请、审批、资源运维、告警、费用优化与安全合规。
-- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — 零实例配置，通过对话或 API 核查操作系统与软件的支持周期（EOL）及 High/Critical 高危漏洞公告。
+- [SmartCMP Provider](/provider-integration/smartcmp/overview) — 云服务申请、审批、资源运维、深度告警分析、费用优化与安全合规。
+- [Ops Advisory Provider](/provider-integration/ops-advisory/overview) — 免配置扩展型 Provider，通过对话或缓存 API 分析操作系统与软件的 EOS/EOL/扩展支持计划（ELS/EUS/ESM）及 High/Critical 安全漏洞（CVE）。
+- [文档智鉴（文件审核 Provider）](/provider-integration/audit-report/overview) — 显式启用（opt-in）扩展型 Provider（`audit-report`，导航名称“文件审核”），提供本地离线脱敏、角色授权规则快照、多模态审核与合规审计交付。
 
-其他 Provider 在契约和流程稳定后可加入本章节。
+`atlasclaw-providers` 中的其他参考包与共享技能（如持久化并规范暴露 `knowledge_no` 与有效 `source_url` 的 `markdown-vault`、Jira、GitHub，以及支持详情页完整表格行/列表/任意字段渲染的 `pptx`）均遵循同一套加载与扩展契约。所有 Provider 可复用的 UI 扩展、HTTP 运行时、Agent Host、模型桥接、集群缓存与核心托管存储能力，详见 [Provider 扩展平台能力](/provider-integration/provider-extensions)。
 
 ## 本章节应包含什么 {#what-belongs-here}
 

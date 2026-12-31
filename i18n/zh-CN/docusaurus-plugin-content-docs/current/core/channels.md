@@ -23,9 +23,9 @@ sidebar_position: 7
 
 ## 用户归属 {#user-ownership}
 
-渠道连接按用户存储。渠道 API 会列出并管理认证用户自己的连接。
+渠道连接按数据库用户主键（`db_user.id`）持久化以保证本地账号与外部账号的外键一致性，入站执行时自动映射回用户对应的本地工作区身份。收到入站消息后，Core 会先校验渠道所有者的启用状态与渠道权限，再发送占位回执；HA 启动时也会自动过滤停用用户的连接。
 
-每个 Channel 连接包含类型、名称、启用标记、配置 payload、运行时状态和时间戳。长连接 handler 会建立持久连接，Webhook 类 handler 会校验 endpoint 并处理对应方向的消息。
+每个 Channel 连接包含类型、名称、启用标记、配置 payload、运行时状态和时间戳。长连接 handler 会建立持久连接（其中企微配置校验会复用已健康的 WebSocket 长连接，避免额外探测踢掉线上会话），Webhook 类 handler 会校验 endpoint 并处理对应方向的消息。
 
 ## 连接生命周期 {#connection-lifecycle}
 

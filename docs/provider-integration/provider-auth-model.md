@@ -114,7 +114,7 @@ sources, document the selection order and the fields required by each mode.
 ```
 
 The auth chain always comes from the provider instance template, so a user
-cannot replace or reorder it from Account Settings. Core selects one usable
+cannot replace or reorder it from `/account/tokens`. Core selects one usable
 mode for each request and passes a sanitized execution config. Provider Tool
 code should consume that selected mode instead of re-evaluating the original
 chain.
@@ -173,11 +173,12 @@ Use `user_token` when each user must bring their own upstream credential.
 }
 ```
 
-Users then save their credential in Account Settings under Provider Tokens. The
-saved user setting is scoped by provider type and instance name, and only the
-`user_token` field is user-owned. Platform fields such as `base_url`,
-`provider_token`, `cookie`, and `auth_type` remain controlled by the provider
-instance template.
+Users then save their credential on the dedicated **Access Tokens** page
+(`/account/tokens`) under the **Provider Tokens** card (persisted encrypted
+with AES-256-GCM in `user_provider_configs`). The saved user setting is scoped
+by provider type and instance name, and only the `user_token` field is
+user-owned. Platform fields such as `base_url`, `provider_token`, `cookie`, and
+`auth_type` remain controlled by the provider instance template.
 
 ## Cookie Mode {#cookie-mode}
 

@@ -17,9 +17,13 @@ thin AtlasClaw Skill adapter.
 
 Discovery examples include:
 
-- list all resources;
-- list all cloud hosts;
+- list all resources or cloud hosts;
+- list applications (`smartcmp_list_applications`) visible to the current user
+  directly—without needing a `business_group_id` first—or optionally filtered
+  by `business_group_id` or `business_group_name`;
 - filter hosts by keyword;
+- inspect normalized disk inventory (recognizing both camelCase fields,
+  `snake_case` disk summary fields, and `exts.storage`);
 - refresh and analyze a single host by resource ID;
 - fetch resource details for Security analysis or troubleshooting.
 
@@ -48,10 +52,18 @@ when the inventory is partial. Only complete coverage with no matches supports a
 no-associated-violation conclusion; partial or failed coverage cannot establish
 absence.
 
-The action is generated from the current resource object. When the user
-navigates to another supported SmartCMP page, the floating assistant resolves
-a new Context. A later Chat submission carrying the older Context is rejected;
-a turn that was already accepted continues through the ordinary Chat runtime.
+The action is generated from the current resource object. In addition to the
+four SmartCMP analyzers, the embedded resource Context resolver projects safe,
+read-only OS and software attributes (`os_type`, `os_description`,
+`image_name`, `architecture`, `engine`, `engine_version`, `softwares`,
+`support_plan`, `support_status`, `cve_risk_level`) so users on a VM or
+resource detail page can also invoke
+[Ops Advisory](/provider-integration/ops-advisory/overview) directly to inspect
+OS/software EOS, EOL, extended-support coverage, and High/Critical CVEs. When
+the user navigates to another supported SmartCMP page, the floating assistant
+resolves a new Context. A later Chat submission carrying the older Context is
+rejected; a turn that was already accepted continues through the ordinary Chat
+runtime.
 
 ## Operations {#operations}
 

@@ -97,9 +97,33 @@ Robot 执行必须使用 `provider_instance`。旧版简写 `instance` 不能用
 
 Robot 凭证不会添加到 Prompt。Token、Password 和 Cookie 类字段会从 webhook 参数、Trace 和 API 响应中脱敏。
 
+## 个人访问令牌 Webhook 派发 {#user-access-token-webhook}
+
+如果外部回调需要以**真实用户自身权限与个人 Provider 凭据**（而非共享 Robot 账号）执行技能，可携带在 [访问令牌](/manuals/user/access-tokens)（`/account/tokens`）创建的个人令牌调用 `POST /api/webhook/dispatch`：
+
+```http
+POST /api/webhook/dispatch
+Authorization: Bearer <user_access_token>
+Content-Type: application/json
+
+{
+  "skill": "example_provider:backend-agent",
+  "args": {
+    "provider_instance": "default",
+    "request_id": "REQ-10001"
+  }
+}
+```
+
+个人访问令牌 Webhook 约束：
+
+- Core 校验令牌属于活跃的 `api_token`，确认令牌所有者拥有目标 `provider_instance` 访问权且该实例在 Provider 管理中处于启用状态。
+- 执行严格使用令牌所有者自身权限与个人 Provider 绑定——**传入 `args.robot_profile` 会被 `403` 拒绝**。
+- 无需额外配置 `webhook.systems` 共享密钥条目。
+
 ## 安全要求 {#security-requirements}
 
-- 将 webhook secret 和 Robot 凭证保存在环境变量中；
+- 将 webhook secret 和 Robot 凭证保存在环境变量中；若配置解析结果为未展开的 `${...}` 占位符、未设置的大写环境变量名或已知示例密钥，AtlasClaw 会自动 fail-closed 拒绝启动/鉴权；
 - 尽量缩小 Robot Profile allowlist，并为不同权限级别创建独立 Profile；
 - 使用上游权限与自动化流程匹配的 Provider 原生 Robot 账号；
 - 按 Provider 所有者的运维流程轮换 Robot 凭证；

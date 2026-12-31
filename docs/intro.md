@@ -17,16 +17,20 @@ only under Provider Integration.
 
 ## Start Here {#start-here}
 
-- New deployers should start with Installation, then configure the first admin
-  user, model access, and provider root.
+- New deployers should start with Installation, provision required runtime
+  secrets, start the service (tokenless startup is supported), and configure the
+  first model in the Web UI.
 - Workspace administrators should read Administrator Guide before exposing
-  provider skills to users. That guide covers roles, model configs, provider
-  instances, channel governance, agent customization, and operational
-  troubleshooting.
-- Standard users should read User Guide for conversations, account settings,
-  provider tokens, personal IM channels, and permission blockers.
+  provider skills to users. That guide covers roles, model configs and usage
+  analytics, provider instances, Provider Management model routing, channel
+  governance, agent customization, and operational troubleshooting.
+- Standard users should read User Guide for conversations (including image and
+  document attachments), account settings, self-service access tokens, provider
+  tokens, personal IM config, and permission blockers.
 - Provider maintainers should read Provider Integration. It explains the
-  provider loading contract and keeps concrete provider workflows outside Core.
+  provider loading contract, the Provider Extension Platform (UI extensions,
+  HTTP runtime, shared cache, and core-managed storage), and keeps concrete
+  provider workflows outside Core.
 
 ## What This Site Covers {#what-this-site-covers}
 

@@ -16,9 +16,10 @@ sidebar_position: 3
 | `tokens` | `view`, `create`, `edit`, `delete`, `manage_permissions` |
 | `agent_configs` | `view`, `create`, `edit`, `delete`, `manage_permissions` |
 | `provider_configs` | `view`, `create`, `edit`, `delete`, `manage_permissions` |
+| `provider_management` | `view`, `enable_disable`, `configure_models`, `manage_permissions` |
 | `model_configs` | `view`, `create`, `edit`, `delete`, `manage_permissions` |
 | `skills` | `view`, `enable_disable`, `manage_permissions`, `skill_permissions` |
-| `providers` | `manage_permissions`, `provider_permissions` |
+| `providers` | `manage_permissions`, `provider_permissions` (plus declared extension `operation_permissions` and `role_resource_scope`) |
 
 ## Built-In Defaults {#built-in-defaults}
 
@@ -39,9 +40,10 @@ Administrators may create custom roles for narrower operations.
 | `tokens` | Administrative model token configuration, not user-owned provider tokens. |
 | `agent_configs` | Database-backed agent config records. File-based agent definitions are edited on disk. |
 | `provider_configs` | Provider instance records and shared instance configuration. |
-| `model_configs` | Model endpoint and token configuration. |
+| `provider_management` | Global provider enable/disable and 3-tier model policies in `/admin/providers`. Separated from runtime execution permissions (`providers` / `skills`). |
+| `model_configs` | Model endpoint, verification, and token configuration. |
 | `skills` | Module permissions control skill management; per-skill entries control runtime availability. |
-| `providers` | Per-provider-instance entries control runtime access. |
+| `providers` | Per-provider-instance entries control runtime access, plus provider-declared `runtime.operation_permissions` toggles and `runtime.role_resource_scope` resource assignments rendered in Role Management. |
 
 ## Runtime Access Checklist {#runtime-access-checklist}
 

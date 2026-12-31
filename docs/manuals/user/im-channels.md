@@ -13,13 +13,17 @@ registered its handler.
 
 ## User Workflow {#user-workflow}
 
-1. Open `/channels`.
+1. Open **IM Config** (`/channels`) from your user profile dropdown menu.
 2. Select a channel type.
 3. Create a connection.
 4. Choose a connection mode.
 5. Fill in the required fields.
 6. Validate or verify the configuration.
 7. Enable, disable, edit, or delete the connection as needed.
+
+Personal IM configuration focuses strictly on your own channel connections;
+personal API Access Tokens and Provider Tokens are managed on the dedicated
+[Access Tokens](/manuals/user/access-tokens) page (`/account/tokens`).
 
 The connection name is for your own administration. Use a name that identifies
 the upstream bot or group, such as `team-oncall-dingtalk` or `personal-feishu`.
@@ -79,7 +83,10 @@ mode is simpler and useful for outbound notification flows.
 | Webhook | `webhook_url` | Group bot webhook. |
 
 WebSocket mode supports bidirectional intelligent robot conversations. Webhook
-mode sends messages to a group bot endpoint.
+mode sends messages to a group bot endpoint. When validating a WeCom WebSocket
+configuration whose live connection is already healthy, AtlasClaw reuses the
+existing healthy session instead of opening a competing probe connection that
+would kick the active bot offline.
 
 ## Enable, Disable, Edit, Delete {#enable-disable-edit-delete}
 

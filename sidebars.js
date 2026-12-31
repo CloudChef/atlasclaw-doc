@@ -13,6 +13,7 @@ const sidebars = {
     'manuals/administrator/users-and-roles',
     'manuals/administrator/model-configs',
     'manuals/administrator/provider-instances',
+    'manuals/administrator/provider-management',
     'manuals/administrator/channel-governance',
     'manuals/administrator/agent-customization',
     'manuals/administrator/troubleshooting'
@@ -21,6 +22,7 @@ const sidebars = {
     'manuals/user/index',
     'manuals/user/conversations',
     'manuals/user/account-settings',
+    'manuals/user/access-tokens',
     'manuals/user/provider-tokens',
     'manuals/user/im-channels',
     'manuals/user/permissions'
@@ -38,6 +40,7 @@ const sidebars = {
   providerIntegration: [
     'provider-integration/overview',
     'provider-integration/provider-loading',
+    'provider-integration/provider-extensions',
     'provider-integration/provider-auth-model',
     'provider-integration/webhook-robot-execution',
     'provider-integration/embedded-mode',
@@ -62,7 +65,8 @@ const sidebars = {
         'provider-integration/smartcmp/troubleshooting'
       ]
     },
-    'provider-integration/ops-advisory/overview'
+    'provider-integration/ops-advisory/overview',
+    'provider-integration/audit-report/overview'
   ],
   reference: [
     'reference/configuration',

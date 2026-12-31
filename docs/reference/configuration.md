@@ -86,10 +86,16 @@ storage for production.
     },
     "pool_size": 5,
     "max_overflow": 10,
+    "pool_pre_ping": true,
+    "pool_recycle": 1800,
     "echo": false
   }
 }
 ```
+
+For MySQL pools, `database.pool_pre_ping` defaults to `true` and
+`database.pool_recycle` defaults to `1800` seconds (`-1` disables recycling) to
+recover automatically from idle connection timeouts.
 
 ### Auth Section {#auth-section}
 
@@ -286,6 +292,27 @@ Do not commit API keys, cookies, provider tokens, channel secrets, or model
 tokens. Prefer environment variables or encrypted config values when supported
 by your deployment. When rotating a secret, update the owning configuration
 surface instead of editing runtime artifacts directly.
+
+Required runtime environment secrets (no built-in defaults in v1.1):
+
+- `ATLASCLAW_ENCRYPTION_KEY`: required on startup before database
+  initialization; encrypts database model keys, provider configs, channel
+  secrets, and per-user provider tokens (`user_provider_configs`, AES-256-GCM).
+- `ATLASCLAW_JWT_SECRET` (or non-empty `auth.jwt.secret_key`): required for
+  every non-anonymous auth provider. Auth middleware initialization fails
+  closed on error.
+- Webhook secret environment variables (`webhook.systems[].sk_env`): fail
+  closed if unexpanded (`${...}`), unset, or left as a known example secret.
+
+To re-encrypt legacy default-key ciphertexts from pre-v1.1 databases, run
+`python -m app.atlasclaw.db.reencrypt_secrets --check` and `--apply`.
+
+## Tokenless Startup and Answer Streaming {#tokenless-and-streaming}
+
+- `model.tokens` may be `[]` (or omitted) on fresh deployments; configure
+  models dynamically in `/models` without restarting.
+- Direct answers and read-only tool replies support streaming output with
+  intermediate stage feedback.
 
 ## Response Language
 

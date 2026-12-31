@@ -14,7 +14,7 @@ sidebar_position: 13
 
 ## 用户 Token 缺失 {#user-token-missing}
 
-请用户在 Account Settings 中配置 SmartCMP Token，并确认 Provider 实例使用 `auth_type: "user_token"`。
+请用户在 `/account/tokens` 的 **Provider Tokens** 卡片中配置 SmartCMP Token，并确认 Provider 实例使用 `auth_type: "user_token"`。
 
 ## 共享 Token 失败 {#shared-token-fails}
 

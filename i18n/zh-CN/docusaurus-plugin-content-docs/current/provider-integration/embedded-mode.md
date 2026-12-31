@@ -79,7 +79,12 @@ HostApp Provider 随 AtlasClaw 安装和配置，不是要求企业系统新部�
 | `user_id_cookie_name` | 可选上游用户 ID，会写入认证用户 metadata。 |
 | `tenant_id_cookie_name` | 可选租户标识；缺省时 AtlasClaw 使用 `default`。 |
 
-在 `host_cookie` 模式下，AtlasClaw 仍会优先接受有效的 AtlasClaw admin JWT。这保证后台管理入口可用，而普通内嵌用户通过企业系统 Cookie 进入。
+## 会话隔离、租户命名空间与内嵌配置界面 {#session-isolation-and-config-surface}
+
+- **内嵌与独立会话隔离**：内嵌请求（携带 `embedded=1` 与 `surface=menu` / `surface=floating` / `surface=config`，或携带 `X-AtlasClaw-Embed-Surface` 请求头的 API 调用）会**忽略浏览器中独立登录遗留的本地 JWT Cookie**，严格按企业系统 `host_cookie` 认证；独立访问 AtlasClaw 后台仍正常支持本地 JWT 登录，独立模式下打开的同源子 iframe（如 Provider UI 扩展页）也会保留独立登录态。
+- **内嵌鉴权失败返回内联 403**：内嵌文档请求发生 `host_cookie` 鉴权失败时，直接返回带 `Cache-Control: no-store` 的内联 `403` 提示页，而不再发出 `302` 跳转至 `/login`。
+- **多租户用户名隔离**：非默认租户的 `host_cookie` 数据库用户名按 `<tenant>:<subject>` 隔离（默认租户中若 `subject` 含 `:` 则加 `default:` 前缀），超过 100 字符采用 SHA-256 截断防碰撞，并支持 `unquote_plus` 解码显示名。
+- **配置界面与语言优先级**：除 `surface=menu` 与 `surface=floating` 外，还支持 `surface=config`（配合可选 `auto_height=1` 自适应高度布局）用于宿主内嵌配置页面；语言优先级为 URL `?lang=` > 已保存语言 > 浏览器语言。
 
 ## HostApp Provider Cookie 配置 {#provider-cookie-configuration}
 

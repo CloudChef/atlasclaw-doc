@@ -76,6 +76,29 @@ On a work-order approval page, the Provider resolves the record across pending
 and completed views. Only an exact pending task exposes approval mutations;
 completed or inconsistent records remain available for read-only detail.
 
+## Pre-Approval Policy Automation and Webhook Authority {#preapproval-and-webhooks}
+
+For automated pre-approval (`smartcmp:preapproval-agent`):
+
+- **Catalog-driven policy lookup**: Approval detail responses expose
+  `request.catalog_id`. The pre-approval agent fetches the matching service
+  catalog Markdown via `request.catalog_id` and treats a
+  `# Pre Approval Instructions` (or `# Preapproval Instructions` /
+  `# Pre-Approval Instructions`) section as the authoritative policy override.
+  If `request.catalog_id` is missing, the workflow fails closed and does not
+  approve.
+- **Two authenticated webhook authorities**:
+  1. **Robot profile (`X-AtlasClaw-SK` + `args.robot_profile`)**: executes as
+     the configured SmartCMP robot/admin account (see
+     [Admin Configuration](./admin-configuration.md)).
+  2. **Personal User Access Token (`Authorization: Bearer <token>`)**: executes
+     strictly under the token owner's own AtlasClaw permissions and personal
+     SmartCMP credentials (never allowed to specify `robot_profile`).
+- **Cross-request pinning**: In authenticated webhook runs of
+  `smartcmp:preapproval-agent`, the approval adapter pins execution strictly to
+  the triggering `webhook_request_id` so a webhook run cannot approve or reject
+  an unrelated request ID.
+
 ## When to Escalate {#when-to-escalate}
 
 Do not auto-approve when the request lacks a business reason, has unclear

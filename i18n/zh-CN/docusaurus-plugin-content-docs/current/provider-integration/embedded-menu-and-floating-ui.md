@@ -16,6 +16,7 @@ AtlasClaw Embedded 模式提供两支可以同时部署的独立 UI：完整菜�
 | --- | --- | --- |
 | Menu | 使用 `surface=menu` 从企业系统菜单打开的独立完整 AtlasClaw 会话。 | 不接收 `PAGE_CHANGED`，也不附加页面 Context。 |
 | Floating | 使用 `surface=floating` 覆盖在企业系统上的独立紧凑助手。 | 每个更新的页面 generation 都会重新解析 Context。 |
+| Config | 使用 `surface=config` 打开的内嵌配置视图（支持可选 `auto_height=1` 自适应高度与 URL `?lang=` 语言覆盖）。 | 不接收 `PAGE_CHANGED`，也不附加页面 Context。 |
 
 两支 UI 都使用正常的 AtlasClaw Chat、Session、Skill、Tool、Provider 和 RBAC 运行时。它们可以同时存在，并共享通过 AtlasClaw Origin bootstrap 状态选定的当前 Chat Session，但各自保留独立布局和 Context 行为。内嵌页面不会接收或转发 AtlasClaw `session_key`。
 
@@ -171,8 +172,8 @@ SmartCMP 作为内嵌 AtlasClaw 的现有企业系统，展示了完整的 HostA
 
 | SmartCMP 页面 | 解析对象与 Skill | 状态相关操作 |
 | --- | --- | --- |
-| `/main/virtual-machines/{resource_id}/details` | `virtual_machine` → `smartcmp:resource` | 打开、综合分析、操作 |
-| `/main/alarm-activity-management/alarm-triggered/edit/{alert_id}` | `alarm_alert` → `smartcmp:alarm` | 分析，并根据告警状态提供静音、解决或重新打开 |
+| `/main/virtual-machines/{resource_id}/details` | `virtual_machine` → `smartcmp:resource` | 打开、综合分析、操作（同时透出 OS 与软件属性便于联动生命周期/CVE 核查） |
+| `/main/alarm-activity-management/alarm-triggered/edit/{alert_id}` | `alarm_alert` → `smartcmp:alarm` | 分析，并根据告警状态提供静音、解决或重新打开（仅限已静音告警，已解决告警禁止重新打开） |
 | `/main/new-application/pendingApproval/{approval_type}/{approval_id}` | `approval_request` → `smartcmp:approval` | 分析、同意、拒绝，并保留确认和必填输入 |
 | `/main/work-order-process/ServiceRequest/myApproval/{generic_request_id}` | `approval_request` → `smartcmp:approval` | 待审批：分析、同意、拒绝；已完成或状态不一致：只读详情 |
 | `/main/work-order-request/{catalog_id}` | `catalog` → `smartcmp:request` | 根据精确 catalog Context 构造申请 |

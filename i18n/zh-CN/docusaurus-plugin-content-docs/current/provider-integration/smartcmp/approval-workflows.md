@@ -44,6 +44,16 @@ Approval 工具只用于待审批任务和同意/拒绝动作。不要用 approv
 
 在工单审批页中，Provider 会跨待审批和已完成视图解析记录。只有精确匹配的待审批任务展示审批变更操作；已完成或状态不一致的记录只提供只读详情。
 
+## 预审批策略自动化与 Webhook 鉴权 {#preapproval-and-webhooks}
+
+针对自动化预审流程（`smartcmp:preapproval-agent`）：
+
+- **基于服务目录的预审策略**：审批详情已暴露 `request.catalog_id`。预审 Agent 会按 `request.catalog_id` 获取对应服务目录/卡片 Markdown，并以其中的 `# Pre Approval Instructions`（兼容 `# Preapproval Instructions` / `# Pre-Approval Instructions`）作为权威审批策略；若 `request.catalog_id` 缺失则 fail-closed，不会自动批准。
+- **双 Webhook 鉴权模式**：
+  1. **Robot Profile 模式（`X-AtlasClaw-SK` + `args.robot_profile`）**：以管理员配置的 SmartCMP 机器人/管理员身份执行（参见 [管理员配置](./admin-configuration.md)）。
+  2. **个人访问令牌模式（`Authorization: Bearer <token>`）**：使用在 `/account/tokens` 创建的个人令牌，严格按令牌所有者的权限与个人 SmartCMP 凭据执行（禁止同时传入 `robot_profile`）。
+- **防跨单执行锁定**：在经过鉴权的 `smartcmp:preapproval-agent` Webhook 运行中，审批适配器会将目标单号固定绑定至触发本次回调的 `webhook_request_id`，防止越界审批其他申请单。
+
 ## 何时升级处理 {#when-to-escalate}
 
 申请缺少业务理由、所有者不清晰、目标为敏感环境或超出预期审批权限时，不应自动批准，应总结风险并让用户在 SmartCMP 或与责任团队处理。

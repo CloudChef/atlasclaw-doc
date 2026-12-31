@@ -21,7 +21,18 @@ scope. Users can switch between their own sessions and continue prior work.
 
 Sessions are separated by user, channel, and thread. A browser chat session and
 an IM thread can therefore keep different history even if the same user sends
-similar messages from both places.
+similar messages from both places. Stale empty web chat sessions are
+automatically hidden and pruned from the workspace sidebar, and internal
+provider background sessions (`provider-*`) never appear in your conversation
+list.
+
+## Streaming Responses and Stage Feedback {#streaming-and-stage-feedback}
+
+Direct answers and read-only tool replies stream progressively as they are
+generated. During multi-step skill or tool execution, the chat UI shows
+intermediate stage feedback so you can track planning and execution progress in
+real time. Invalid Markdown links in model replies are rendered as plain text
+rather than broken clickable targets.
 
 ## Stop an Active Run {#stop-an-active-run}
 
@@ -75,7 +86,23 @@ their own token or contact an administrator as appropriate.
 Avoid pasting secrets into chat. Use Provider Tokens or channel configuration
 forms for credentials.
 
-## Image Analysis
+## Document Attachments {#document-attachments}
+
+In addition to images, you can attach documents directly in the chat composer:
+
+- **Supported formats**: `.pdf`, `.docx`, `.txt`, `.md`, `.csv`, and `.json`.
+- **Limits**: up to **4 documents** per upload and up to **20 MiB** per file.
+- **How they are processed**: uploaded documents are validated, persisted under
+  your private workspace work directory, and exposed to authorized read and
+  skill tools with a bounded preview in the prompt so large files do not flood
+  the context window. Attachments remain private to your authenticated user and
+  session.
+
+When a skill generates exportable files (such as Word, Excel, PowerPoint, PDF,
+or Markdown outputs, including CJK filenames), AtlasClaw serves authenticated
+workspace download links scoped to your normalized runtime user directory.
+
+## Image Analysis {#image-analysis}
 
 Upload, paste, or drag static PNG, JPEG, or WebP images into the chat composer. Review the previews before sending. You can send an image alone or ask follow-up questions about images retained in the same conversation. Each upload supports up to four images, with a limit of 5 MiB and 20 million pixels per image.
 

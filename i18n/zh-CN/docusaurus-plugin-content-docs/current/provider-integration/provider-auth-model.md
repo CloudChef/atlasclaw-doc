@@ -83,7 +83,7 @@ IM 工具和渠道可以识别 AtlasClaw 用户和会话，但不会提供用户
 }
 ```
 
-认证链始终由 Provider 实例模板控制，因此用户不能在 Account Settings 中替换认证链或调整其顺序。Core 会为每个请求选择一个可用模式，并传入经过清理的执行配置；Provider Tool 代码应直接使用该模式，不应重新计算原始认证链。
+认证链始终由 Provider 实例模板控制，因此用户不能在 `/account/tokens` 页面替换认证链或调整其顺序。Core 会为每个请求选择一个可用模式，并传入经过清理的执行配置；Provider Tool 代码应直接使用该模式，不应重新计算原始认证链。
 
 ## 支持的 Auth Type {#supported-auth-types}
 
@@ -135,7 +135,7 @@ Core 识别下面的公共认证词汇。每个 Provider 的 `provider.schema.js
 }
 ```
 
-用户随后在 Account Settings 的 Provider Tokens 中保存凭证。用户设置会按 Provider 类型和实例名绑定，并且只有 `user_token` 是用户拥有的字段。`base_url`、`provider_token`、`cookie`、`auth_type` 等平台字段仍由 Provider 实例模板控制。
+用户随后在独立的**访问令牌**页面（`/account/tokens`）的 **Provider Tokens** 卡片中保存凭证（以 AES-256-GCM 加密存储于 `user_provider_configs` 表）。用户设置会按 Provider 类型和实例名绑定，并且只有 `user_token` 是用户拥有的字段。`base_url`、`provider_token`、`cookie`、`auth_type` 等平台字段仍由 Provider 实例模板控制。
 
 ## Cookie 模式 {#cookie-mode}
 

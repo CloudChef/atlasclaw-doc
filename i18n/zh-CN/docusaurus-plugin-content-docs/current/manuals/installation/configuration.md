@@ -10,24 +10,20 @@ AtlasClaw 从 `atlasclaw.json` 读取运行时配置，并展开 `${VAR_NAME}` �
 
 ## 最小配置 {#minimal-configuration}
 
+AtlasClaw 支持零 Token 启动（`"tokens": []`）。在进程环境中提供必填的 `ATLASCLAW_JWT_SECRET` 与 `ATLASCLAW_ENCRYPTION_KEY` 后即可启动服务，随后在**模型管理**（`/models`）中动态添加模型；如需 GitOps 自动化预置，也可继续在 `model.tokens` 中通过 `${ENV_VAR}` 声明配置文件模型。
+
 ```json
 {
   "providers_root": "../atlasclaw-providers/providers",
   "model": {
-    "primary": "main",
-    "tokens": [
-      {
-        "id": "main",
-        "provider": "openai",
-        "model": "gpt-4.1",
-        "base_url": "https://api.openai.com/v1",
-        "api_key": "${OPENAI_API_KEY}",
-        "api_type": "openai",
-        "priority": 0,
-        "weight": 100,
-        "context_window": 128000
-      }
-    ]
+    "tokens": []
+  },
+  "auth": {
+    "enabled": true,
+    "provider": "local",
+    "jwt": {
+      "secret_key": "${ATLASCLAW_JWT_SECRET}"
+    }
   }
 }
 ```
@@ -35,10 +31,12 @@ AtlasClaw 从 `atlasclaw.json` 读取运行时配置，并展开 `${VAR_NAME}` �
 ## 重要配置项 {#important-settings}
 
 - `providers_root`：Provider 包目录。
-- `model`：模型服务和 Token 配置。
-- `auth`：认证方式和本地登录配置。
+- `model`：可选预置模型与默认生成参数（在 Web UI 动态配置模型时 `tokens` 可为空数组）。
+- `auth`：认证方式与 JWT 配置；非匿名模式下强制要求非空签名密钥（`ATLASCLAW_JWT_SECRET`），认证中间件初始化失败会 fail-closed。
+- `ATLASCLAW_ENCRYPTION_KEY`：启动阶段、数据库初始化前强制校验的加密密钥环境变量（无内置默认值）。
 - `workspace.path`：Agent、用户、会话、记忆和运行状态目录。
-- `service_providers`：Provider 实例配置。
+- `database`：SQLite 或 MySQL 配置。MySQL 连接池默认开启 `pool_pre_ping: true` 且 `pool_recycle: 1800` 秒（设为 `-1` 关闭），用于自动恢复空闲断连。
+- `service_providers`：Provider 实例配置。声明 `requires_config_entry: true` 的显式 opt-in 扩展包必须在此显式配置后才会加载。
 
 ## 完整配置骨架 {#full-configuration-skeleton}
 

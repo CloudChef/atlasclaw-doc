@@ -16,9 +16,14 @@ A provider package normally contains:
 providers/<provider-name>/
 ├── PROVIDER.md
 ├── provider.schema.json
+├── runtime-api.json            # optional HTTP API route manifest
+├── dbschema.json               # optional Core-managed relational schema & ACLs
 ├── README.md
 ├── pyproject.toml              # when the Provider exposes an importable package
 ├── assets/
+├── ui/                         # optional sandboxed UI extension assets
+├── api/                        # optional async HTTP route handlers
+├── db/                         # optional SQLAlchemy table definitions (TABLES)
 ├── src/<provider_package>/     # reusable API, domain, model, and service code
 ├── assistant_context/          # optional page Context manifest and callable
 └── skills/                     # AtlasClaw-facing adapters
@@ -107,13 +112,30 @@ folders:
 Provider code should not require Core to know provider-specific defaults. Put
 those defaults in the provider manifest and schema.
 
-## Extension Providers and HTTP Runtime {#provider-http-runtime}
+## Extension Providers, Opt-In Activation, and Platform Services {#provider-http-runtime}
 
-Providers can expose direct HTTP APIs alongside Chat Skills by shipping a `runtime-api.json` manifest next to `provider.schema.json`. AtlasClaw Core automatically registers these endpoints under `/api/providers/{provider_type}/{instance}/{path}` and enforces authentication, role-based access control, request size limits, and safe error handling.
+Providers can go far beyond chat-only tools by using AtlasClaw's versioned
+[Provider Extension Platform](/provider-integration/provider-extensions):
 
-When deploying extension providers, two operational capabilities are important to know:
+- **Extension-only providers (`extension_only: true`, auto `default`)**:
+  Providers that need no external tenant credentials (such as
+  [Ops Advisory](/provider-integration/ops-advisory/overview)) automatically
+  expose an implicit `default` instance—no instance form is needed.
+- **Opt-in packages (`requires_config_entry: true`)**: Providers that declare
+  `requires_config_entry: true` (such as
+  [Document Audit](/provider-integration/audit-report/overview)) stay disabled
+  by default until explicitly configured under `service_providers` in
+  `atlasclaw.json` and restarted. Installing the package or saving a DB config
+  alone does not enable them.
+- **Full platform building blocks**: Extension providers can declare left-nav
+  UI pages (`extensions.ui`), HTTP routes (`runtime-api.json`), pinned agent
+  runs (`context.host.agent`), Core-routed text/vision/grounded-web-search
+  model bridges (`run_text`, `run_visual`, `run_grounded_text` with optional
+  web-search fallback), cluster-shared caching (`extensions.cache.namespaces`),
+  Core-managed relational storage (`dbschema.json`), and localized role
+  operation/resource permissions (`runtime.operation_permissions` /
+  `runtime.role_resource_scope`).
 
-- **Extension-only providers (zero instance setup)**: Providers that do not connect to an external tenant system (such as [Ops Advisory](/provider-integration/ops-advisory/overview)) automatically expose a built-in `default` instance. Administrators do not need to create an instance form—simply verify the package is loaded, bind a compatible model if required, and grant role permissions in **Role Management**.
-- **Shared database cache and live web-search support**: Extension providers can store reusable results in the AtlasClaw database so all nodes in a high-availability cluster share cached answers without per-node configuration (requires running `alembic upgrade head` in MySQL deployments). Providers that perform live web verification also require a bound model with native web search enabled, and their HTTP APIs and Chat Skills share the same permissions and backend logic.
-
-For developers authoring provider packages, see the [Core Provider Extension Standard](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md) and [Core runtime manifest contract](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest).
+See [Provider Extension Platform](/provider-integration/provider-extensions),
+the [Core Provider Extension Standard](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-EXTENSION-STANDARD.md),
+and the [Core runtime manifest contract](https://github.com/CloudChef/atlasclaw/blob/main/docs/PROVIDER-GUIDE.MD#runtime-apijson-manifest).

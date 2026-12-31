@@ -21,6 +21,7 @@ Cookie to access the existing system with that user's upstream permissions.
 | --- | --- | --- |
 | Menu | Independent full AtlasClaw conversation opened from the enterprise-system menu with `surface=menu`. | Does not receive `PAGE_CHANGED` or attach page Context. |
 | Floating | Independent compact assistant displayed over the enterprise system with `surface=floating`. | Re-resolves Context for every newer page generation. |
+| Config | Embedded configuration view opened with `surface=config` (supports optional `auto_height=1` for host container sizing and URL `?lang=` locale override). | Does not receive `PAGE_CHANGED` or attach page Context. |
 
 Both surfaces use the normal AtlasClaw Chat, Session, Skill, Tool, Provider,
 and RBAC runtime. They can coexist and share the active Chat Session selected
@@ -256,8 +257,8 @@ Core's generic action builders.
 
 | SmartCMP page | Resolved object and Skill | State-aware actions |
 | --- | --- | --- |
-| `/main/virtual-machines/{resource_id}/details` | `virtual_machine` → `smartcmp:resource` | Open, Analyze, Operations |
-| `/main/alarm-activity-management/alarm-triggered/edit/{alert_id}` | `alarm_alert` → `smartcmp:alarm` | Analyze plus Mute, Resolve, or Reopen according to alarm state |
+| `/main/virtual-machines/{resource_id}/details` | `virtual_machine` → `smartcmp:resource` | Open, Analyze, Operations (also projects OS & software attributes for lifecycle/CVE checks) |
+| `/main/alarm-activity-management/alarm-triggered/edit/{alert_id}` | `alarm_alert` → `smartcmp:alarm` | Analyze plus status-valid Mute, Resolve, or Reopen (muted alerts only; resolved alerts cannot be reopened) |
 | `/main/new-application/pendingApproval/{approval_type}/{approval_id}` | `approval_request` → `smartcmp:approval` | Analyze, Approve, Reject with confirmation and required inputs |
 | `/main/work-order-process/ServiceRequest/myApproval/{generic_request_id}` | `approval_request` → `smartcmp:approval` | Pending: Analyze, Approve, Reject; completed or inconsistent: read-only detail |
 | `/main/work-order-request/{catalog_id}` | `catalog` → `smartcmp:request` | Build a request from the exact catalog Context |

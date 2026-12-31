@@ -93,6 +93,14 @@ profile:
 }
 ```
 
+Alternatively, both `smartcmp:preapproval-agent` and
+`smartcmp:request-decomposition-agent` can be invoked over
+`POST /api/webhook/dispatch` using a **personal AtlasClaw Access Token**
+(`Authorization: Bearer <token>`, created on `/account/tokens`) without
+specifying `robot_profile`. That mode runs strictly under the token owner's own
+AtlasClaw permissions and personal SmartCMP credentials, and pins pre-approval
+decisions to the triggering `request_id`.
+
 See [Webhook Robot Execution](/provider-integration/webhook-robot-execution)
 for the generic webhook configuration and security rules.
 

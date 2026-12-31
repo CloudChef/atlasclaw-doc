@@ -16,11 +16,12 @@ different default should introduce custom role policy deliberately.
 
 ## Main Workflows {#main-workflows}
 
-- Start or continue conversations.
+- Start or continue conversations (text, images, and document attachments).
 - Review conversation history.
 - Update account profile, avatar, and password.
+- Create and revoke personal API access tokens (`/account/tokens`).
 - Configure personal provider tokens.
-- Configure personal IM channel connections.
+- Configure personal IM connections (`/channels`).
 - Ask an administrator for missing permissions or provider access.
 
 ## First Login Checklist {#first-login-checklist}
@@ -45,9 +46,10 @@ AtlasClaw should report the denial instead of bypassing it.
 
 | Setting | Where to manage it | Owner |
 | --- | --- | --- |
-| Profile name, email, avatar | Account Settings | You |
-| Local password | Account Settings | You, when local login is enabled |
-| Provider tokens | Provider Tokens | You |
-| IM channel credentials | `/channels` | You |
-| Role and provider access | Administrator pages | Administrator |
-| Model and provider instance setup | Administrator pages | Administrator |
+| Profile name, email, avatar | Account Settings (`/account`) | You |
+| Local password | Account Settings (`/account`) | You, when local login is enabled |
+| Personal API Access Tokens | [Access Tokens](/manuals/user/access-tokens) (`/account/tokens`) | You |
+| Provider tokens | [Provider Tokens](/manuals/user/provider-tokens) (`/account/tokens`) | You |
+| IM channel credentials | IM Config (`/channels`) | You |
+| Role and provider access | Administrator pages (`/admin/users`, `/admin/roles`) | Administrator |
+| Models and Provider routing | Administrator pages (`/models`, `/admin/providers`) | Administrator |

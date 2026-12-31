@@ -12,9 +12,9 @@ sidebar_position: 1
 
 ## 常见任务 {#common-tasks}
 
-- 创建用户并分配角色。
-- 配置模型服务和模型 Token。
-- 注册 Provider 实例。
+- 创建用户并分配角色（含 Provider 扩展操作与共享资源范围授权）。
+- 配置模型服务、测试连通性并查看真实按 Key × 模型维度的调用与 Token 统计。
+- 注册 Provider 实例，并在 [Provider 管理](/manuals/administrator/provider-management) 中控制全局启停与模型路由。
 - 管理渠道权限。
 - 定制主 Agent 的名称、风格、行为和记忆。
 - 排查权限和运行时错误。
@@ -35,6 +35,6 @@ sidebar_position: 1
 | 循环 | 需要回答的问题 | 主要页面 |
 | --- | --- | --- |
 | 访问控制 | 谁能登录、拥有哪些角色、能访问哪些 Provider 实例？ | Users、Roles、Provider Instances |
-| 运行时 | 哪些模型、Token、Provider 和 Skill 处于启用状态？ | Model Configs、Provider Instances |
+| 运行时 | 哪些模型、Token、Provider 和 Skill 处于启用状态，以及实际模型用量分布？ | Model Configs、Provider Instances、Provider Management |
 | 体验 | Agent 对用户展示什么名称、语气、头像和指导？ | Agent Customization |
 | 运维 | 哪些凭证失败、哪些 Channel 断开、哪些权限阻塞请求？ | Troubleshooting、Channel Governance |

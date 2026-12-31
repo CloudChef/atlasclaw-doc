@@ -43,6 +43,15 @@ sidebar_position: 4
 }
 ```
 
+## Webhook 技能的 Robot Profile 与个人令牌模式 {#robot-profiles-for-webhook-skills}
+
+外部 Webhook 触发 SmartCMP 后台编排技能（`smartcmp:preapproval-agent`、`smartcmp:request-decomposition-agent`）支持两种鉴权方式：
+
+1. **Robot Profile（共享机器人/管理员身份）**：在实例下配置 `robot_auth`，推荐使用 SmartCMP `cmp_tk_*` 令牌（自动以 `Authorization: Bearer <token>` 发送），并在 Webhook Payload 中传入 `args.provider_instance` 与 `args.robot_profile`。
+2. **个人访问令牌（真实用户身份）**：在 `/account/tokens` 创建个人 AtlasClaw Access Token，以 `Authorization: Bearer <token>` 调用 `POST /api/webhook/dispatch`（**不要**传 `robot_profile`），严格以令牌所有者权限与个人 SmartCMP 凭据执行；其中预审批执行自动锁定到触发时的 `request_id`。
+
+通用配置与安全规则见 [Webhook Robot 执行](/provider-integration/webhook-robot-execution)。
+
 ## Cookie 或 Credential 模式 {#cookie-or-credential-mode}
 
 Cookie 模式使用请求级或显式配置的 SmartCMP 会话 Cookie。Credential 模式在每次 Provider 调用时登录一次，得到的会话只在本次请求中使用；Provider 不维护 Cookie cache。
